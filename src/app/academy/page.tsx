@@ -56,17 +56,19 @@ export default function AcademyHome() {
 
           {/* Programme pass */}
           <div className="relative min-w-0 lg:col-span-5">
-            <div className="relative z-10 rotate-[1.5deg] rounded-[2rem] bg-white p-6 shadow-[0_40px_90px_-40px_rgb(15_27_61/0.45)] ring-1 ring-line sm:p-8">
+            <div className="pass-float relative z-10 rotate-[1.5deg] rounded-[2rem] bg-white p-6 shadow-[0_40px_90px_-40px_rgb(15_27_61/0.45)] ring-1 ring-line sm:p-8">
+              <div aria-hidden="true" className="pass-shine" />
               <div className="flex items-center justify-between">
                 <span className="rounded-full bg-blue-50 px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-blue">Flagship programme</span>
-                <PlayCircle className="h-6 w-6 text-orange" aria-hidden="true" />
+                <PlayCircle className="spin-slow h-6 w-6 text-orange" aria-hidden="true" />
               </div>
               <p className="mt-5 text-2xl font-semibold leading-tight">{p.name}</p>
               <p className="mt-1 text-sm text-muted">{p.language}</p>
-              <ol className="mt-7 space-y-3">
+              <ol className="relative mt-7 space-y-3">
+                <span aria-hidden="true" className="pass-rail" />
                 {stages.map((s, i) => (
-                  <li key={s.id} className="flex items-center gap-4 rounded-2xl bg-cloud p-4">
-                    <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl text-sm font-semibold ${i === 0 ? "bg-blue text-white" : i === 1 ? "bg-navy text-white" : "bg-orange text-navy"}`}>{i + 1}</span>
+                  <li key={s.id} className="pass-stage flex items-center gap-4 rounded-2xl bg-cloud p-4" style={{ ["--i" as string]: i }}>
+                    <span className={`pass-badge grid h-10 w-10 shrink-0 place-items-center rounded-xl text-sm font-semibold ${i === 0 ? "bg-blue text-white" : i === 1 ? "bg-navy text-white" : "bg-orange text-navy"}`}>{i + 1}</span>
                     <div className="min-w-0">
                       <p className="font-semibold">{s.name} <span lang="te" className="te text-sm font-normal text-muted">· {s.telugu}</span></p>
                       <p className="truncate text-sm text-muted">{stageModuleCounts[s.id]} modules · {s.line}</p>
@@ -77,12 +79,12 @@ export default function AcademyHome() {
               <div className="mt-7 flex items-end justify-between border-t border-dashed border-line pt-5">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">{p.priceLabel}</p>
-                  <p className="text-3xl font-semibold tracking-tight">{inr(p.price)}<span className="text-orange">+</span></p>
+                  <p className="text-3xl font-semibold tracking-tight">{inr(p.price)}<span className="pulse-plus text-orange">+</span></p>
                 </div>
                 <Link href="/academy/enroll" className="inline-flex items-center gap-1.5 rounded-full bg-orange px-4 py-2.5 text-sm font-semibold text-navy">Enroll <ArrowRight className="h-4 w-4" /></Link>
               </div>
             </div>
-            <div aria-hidden="true" className="absolute -bottom-6 -left-6 z-0 h-24 w-24 rotate-45 rounded-xl bg-orange/90" />
+            <div aria-hidden="true" className="diamond-bob absolute -bottom-6 -left-6 z-0 h-24 w-24 rotate-45 rounded-xl bg-orange/90" />
           </div>
         </Container>
       </section>

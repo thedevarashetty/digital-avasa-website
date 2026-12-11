@@ -136,3 +136,72 @@ details > summary::-webkit-details-marker {
     display: none;
   }
 }
+
+/* ───────────── Hero card animations ───────────── */
+/* Academy: programme pass — gentle float, stages light up in order, progress rail fills */
+.pass-float { animation: passFloat 7s ease-in-out infinite; }
+@keyframes passFloat {
+  0%, 100% { transform: translateY(0) rotate(1.5deg); }
+  50% { transform: translateY(-10px) rotate(0.4deg); }
+}
+.pass-shine { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; }
+.pass-shine::after {
+  content: ""; position: absolute; top: -20%; bottom: -20%; width: 40%; left: -60%;
+  background: linear-gradient(105deg, transparent, rgb(255 255 255 / 0.55), transparent);
+  transform: skewX(-20deg); animation: shine 6s ease-in-out infinite 1.2s;
+}
+@keyframes shine { 0%, 70% { left: -60%; } 100% { left: 140%; } }
+.pass-stage {
+  position: relative; z-index: 1;
+  animation: stageIn 0.7s var(--ease-brand) both, stageGlow 6s ease-in-out infinite;
+  animation-delay: calc(0.25s + var(--i) * 0.15s), calc(1.2s + var(--i) * 2s);
+}
+@keyframes stageIn { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+@keyframes stageGlow {
+  0%, 30% { background: #fff; box-shadow: 0 14px 30px -14px rgb(35 65 224 / 0.45), 0 0 0 1.5px rgb(35 65 224 / 0.35); transform: translateX(8px); }
+  40%, 100% { background: var(--color-cloud); box-shadow: none; transform: none; }
+}
+.pass-stage .pass-badge { animation: badgePop 6s ease-in-out infinite; animation-delay: calc(1.2s + var(--i) * 2s); }
+@keyframes badgePop { 0%, 30% { transform: scale(1.12); } 40%, 100% { transform: scale(1); } }
+.pass-rail { position: absolute; left: 36px; top: 34px; bottom: 34px; width: 2px; background: var(--color-line); border-radius: 2px; z-index: 0; }
+.pass-rail::after {
+  content: ""; position: absolute; inset: 0; border-radius: 2px; transform-origin: top;
+  background: linear-gradient(var(--color-blue), var(--color-navy), var(--color-orange));
+  animation: railFill 6s ease-in-out infinite 1.2s;
+}
+@keyframes railFill { 0% { transform: scaleY(0); } 85% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(1); opacity: 0; } }
+.pulse-plus { display: inline-block; animation: plusPulse 2.4s ease-in-out infinite; }
+@keyframes plusPulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.35); opacity: 0.7; } }
+.spin-slow { animation: spin 9s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.diamond-bob { animation: diamondBob 7s ease-in-out infinite; }
+@keyframes diamondBob { 0%, 100% { transform: rotate(45deg) translate(0, 0); } 50% { transform: rotate(52deg) translate(6px, -6px); } }
+
+/* Studio: growth engine — a signal travels down the system, each stage lights up in turn */
+.engine-card {
+  animation: rise 0.8s var(--ease-brand) both, engineGlow 8s ease-in-out infinite;
+  animation-delay: calc(0.15s + var(--i) * 0.12s), calc(1.4s + var(--i) * 2s);
+}
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@keyframes engineGlow {
+  0%, 22% { background: rgb(29 45 92 / 0.95); box-shadow: inset 0 0 0 1px rgb(255 107 26 / 0.65), 0 18px 40px -20px rgb(255 107 26 / 0.55); transform: translateX(10px); }
+  30%, 100% { box-shadow: none; transform: none; }
+}
+.engine-card .engine-icon { animation: engineIcon 8s ease-in-out infinite; animation-delay: calc(1.4s + var(--i) * 2s); }
+@keyframes engineIcon {
+  0%, 22% { background: var(--color-orange); color: var(--color-navy); transform: scale(1.08); }
+  30%, 100% { transform: none; }
+}
+.engine-rail { position: absolute; left: -12px; top: 2rem; bottom: 2rem; width: 2px; background: linear-gradient(transparent, rgb(255 107 26 / 0.5), transparent); }
+.engine-dot {
+  position: absolute; left: -5px; width: 12px; height: 12px; border-radius: 9999px; background: var(--color-orange);
+  box-shadow: 0 0 0 4px rgb(255 107 26 / 0.25), 0 0 18px 4px rgb(255 107 26 / 0.6);
+  animation: engineDot 8s ease-in-out infinite 1.4s;
+}
+@keyframes engineDot {
+  0% { top: 0%; opacity: 0; } 4% { opacity: 1; }
+  25% { top: 25%; } 50% { top: 52%; } 75% { top: 80%; }
+  96% { top: 100%; opacity: 1; } 100% { top: 100%; opacity: 0; }
+}
+.engine-glow { animation: glowBreath 8s ease-in-out infinite; }
+@keyframes glowBreath { 0%, 100% { opacity: 0.25; transform: scale(1); } 50% { opacity: 0.45; transform: scale(1.12); } }

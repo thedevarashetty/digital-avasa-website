@@ -68,15 +68,16 @@ export default function StudioHome() {
 
           {/* Growth engine visual */}
           <div className="relative min-w-0 lg:col-span-5" aria-label="The Digital Avasa growth system: attract, capture, nurture, convert" role="img">
-            <Symbol variant="reversed" className="absolute -right-6 -top-10 h-72 w-72 opacity-[0.06]" />
+            <Symbol variant="reversed" className="spin-slow absolute -right-6 -top-10 h-72 w-72 opacity-[0.06] [animation-duration:60s]" />
+            <div aria-hidden="true" className="engine-glow absolute -inset-10 -z-0 rounded-full bg-orange/20 blur-3xl" />
             <div className="relative space-y-3">
               {growthSystem.map((g, i) => (
                 <div
                   key={g.stage}
-                  className="cut relative flex items-center gap-5 bg-navy-800/90 p-5 ring-1 ring-white/10 backdrop-blur"
-                  style={{ marginLeft: `${i * 6}%`, animation: `rise .8s ${0.15 + i * 0.12}s both cubic-bezier(.65,0,.35,1)` }}
+                  className="engine-card cut relative flex items-center gap-5 bg-navy-800/90 p-5 ring-1 ring-white/10 backdrop-blur"
+                  style={{ marginLeft: `${i * 6}%`, ["--i" as string]: i }}
                 >
-                  <span className={`grid h-12 w-12 shrink-0 place-items-center rounded-xl ${i === 3 ? "bg-orange text-navy" : "bg-white/5 text-orange ring-1 ring-white/10"}`}>
+                  <span className={`engine-icon grid h-12 w-12 shrink-0 place-items-center rounded-xl ${i === 3 ? "bg-orange text-navy" : "bg-white/5 text-orange ring-1 ring-white/10"}`}>
                     <Icon name={g.icon} className="h-5 w-5" />
                   </span>
                   <div className="min-w-0">
@@ -86,9 +87,8 @@ export default function StudioHome() {
                   </div>
                 </div>
               ))}
-              <div aria-hidden="true" className="absolute -left-3 bottom-8 top-8 w-px bg-gradient-to-b from-transparent via-orange to-transparent" />
+              <div aria-hidden="true" className="engine-rail"><span className="engine-dot" /></div>
             </div>
-            <style>{`@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}`}</style>
           </div>
         </Container>
       </section>
