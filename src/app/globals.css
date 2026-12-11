@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+/* ── Digital Avasa design tokens (from Brand Guidelines v1.0) ── */
+@theme {
+  --color-blue: #2341e0;          /* Avasa Blue — primary, trust */
+  --color-blue-700: #1a31b0;
+  --color-blue-100: #dfe4fb;
+  --color-blue-50: #eef1fd;
+  --color-orange: #ff6b1a;        /* Momentum Orange — accent, CTAs (never small text on white) */
+  --color-orange-600: #f25c0a;
+  --color-orange-50: #fff1e8;
+  --color-navy: #0f1b3d;          /* Deep Navy — text, dark backgrounds */
+  --color-navy-900: #0a1330;
+  --color-navy-800: #15234c;
+  --color-navy-700: #1d2d5c;
+  --color-navy-600: #2c3d70;
+  --color-cloud: #f5f6fa;         /* Cloud — light sections */
+  --color-line: #e3e6ef;
+  --color-muted: #5b6478;         /* body copy on light */
+  --color-mist: #aab3cc;          /* body copy on navy */
+
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-telugu: "Noto Sans Telugu", "Poppins", sans-serif;
+
+  --ease-brand: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  font-family: var(--font-sans);
+  color: var(--color-navy);
+  background: #fff;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+:lang(te),
+.te {
+  font-family: var(--font-telugu);
+}
+
+::selection {
+  background: var(--color-orange);
+  color: var(--color-navy);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-orange);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* 45° cut — the logo stem as a graphic device */
+.cut {
+  --cut: 22px;
+  clip-path: polygon(0 0, calc(100% - var(--cut)) 0, 100% var(--cut), 100% 100%, 0 100%);
+}
+.cut-lg {
+  --cut: 44px;
+}
+.cut-sm {
+  --cut: 12px;
+}
+
+/* Hairline grid used in Studio backgrounds */
+.studio-grid {
+  background-image: linear-gradient(to right, rgb(255 255 255 / 0.045) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(255 255 255 / 0.045) 1px, transparent 1px);
+  background-size: 72px 72px;
+}
+/* Dotted paper used in Academy backgrounds */
+.academy-dots {
+  background-image: radial-gradient(rgb(35 65 224 / 0.13) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+}
+
+/* Reveal-on-scroll (progressive: content is visible without JS) */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.7s var(--ease-brand), transform 0.7s var(--ease-brand);
+}
+.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+/* Mode transition curtain */
+.mode-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  transform: translateX(-130%) skewX(-12deg);
+  transform-origin: bottom left;
+  visibility: hidden;
+}
+.mode-curtain[data-state] {
+  visibility: visible;
+}
+.mode-curtain[data-state="cover"] {
+  transition: transform 0.42s var(--ease-brand);
+  transform: translateX(-5%) skewX(-12deg);
+  width: 120%;
+}
+.mode-curtain[data-state="reveal"] {
+  transition: transform 0.48s var(--ease-brand);
+  transform: translateX(110%) skewX(-12deg);
+  width: 120%;
+}
+
+details > summary {
+  list-style: none;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+  .js [data-reveal] {
+    opacity: 1;
+    transform: none;
+  }
+  .mode-curtain {
+    display: none;
+  }
+}
