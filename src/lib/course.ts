@@ -21,7 +21,7 @@ export function courseLd() {
       category: "Paid",
       price: p.price,
       priceCurrency: p.currency,
-      url: `${site.url}/academy/enrol`,
+      url: `${site.url}/academy/enroll`,
       availability: "https://schema.org/InStock",
     },
     hasCourseInstance: {

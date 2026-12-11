@@ -31,7 +31,7 @@ export function equivalentPath(pathname: string, target: Mode): string {
 
   // target === "studio"
   if (rest === "/about") return "/studio/about";
-  if (rest === "/contact" || rest === "/enrol") return "/studio/contact";
+  if (rest === "/contact" || rest === "/enroll") return "/studio/contact";
   if (rest === "/learning-experience") return "/studio/process";
   if (rest === "/programmes" || rest.startsWith("/digital-marketing")) return "/studio/services";
   if (rest === "/faq") return "/studio#faq";
@@ -56,5 +56,5 @@ export const nav: Record<Mode, { label: string; href: string }[]> = {
 
 export const headerCta: Record<Mode, { label: string; href: string }> = {
   studio: { label: "Let's Grow Your Business", href: "/studio/contact" },
-  academy: { label: "Enrol Now", href: "/academy/enrol" },
+  academy: { label: "Enroll Now", href: "/academy/enroll" },
 };

@@ -26,7 +26,7 @@ export default function AcademyContact() {
           <div id="consultation" className="scroll-mt-28 rounded-[2rem] bg-white p-6 ring-1 ring-line sm:p-10">
             <span className="rounded-full bg-orange px-3 py-1 text-xs font-semibold uppercase tracking-[0.14em] text-navy">Free</span>
             <h2 className="mt-4 text-2xl font-semibold">Book a free consultation</h2>
-            <p className="mt-2 text-muted">A short call to understand your goals and answer your questions. No pressure to enrol.</p>
+            <p className="mt-2 text-muted">A short call to understand your goals and answer your questions. No pressure to enroll.</p>
             <div className="mt-8">
               <EnquiryForm type="academy-consultation" submitLabel="Request a call" successTitle="Thanks — an advisor will call you soon." successBody="We'll reach you on the WhatsApp number you shared, usually within one working day." whatsappMessage={academyConfig.advisorWhatsappMessage} />
             </div>

@@ -47,7 +47,7 @@ export const site = {
     youtube: "",
     linkedin: "",
     facebook: "",
-    telegram: "", // public Telegram channel (the student group link is shared after enrolment)
+    telegram: "", // public Telegram channel (the student group link is shared after enrollment)
   },
 } as const;
 
@@ -78,8 +78,8 @@ export const academyConfig = {
     price: 4999,
     /** Regular price in rupees. Only show this if it is a real price you charge or will charge. */
     referencePrice: 14999,
-    priceLabel: "Launch price",
-    referencePriceLabel: "Regular price",
+    priceLabel: "Launch batch fee",
+    referencePriceLabel: "Regular fee",
     /** Shown on the site; leave null to show "Announced soon". */
     duration: null as string | null, // TODO(owner): e.g. "10 weeks"
     nextBatch: null as string | null, // TODO(owner): e.g. "Starts 12 January 2027"
@@ -90,11 +90,11 @@ export const academyConfig = {
   },
 
   /**
-   * Payment & enrolment links. When paymentUrl is set, a "Pay & enrol" button appears.
+   * Payment & enrollment links. When paymentUrl is set, a "Pay & enroll" button appears.
    * Use a Razorpay Payment Page / Payment Link URL (or your existing checkout).
    */
   paymentUrl: "", // TODO(owner): e.g. https://rzp.io/l/digital-avasa-dm
-  enrolmentUrl: "", // optional external enrolment form; leave empty to use the built-in form
+  enrollmentUrl: "", // optional external enrollment form; leave empty to use the built-in form
 } as const;
 
 /** Format rupees the Indian way: 14999 → ₹14,999 */

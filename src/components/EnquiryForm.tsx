@@ -45,7 +45,7 @@ const fieldSets: Record<EnquiryType, Field[]> = {
     { name: "preferredTime", label: "Best time to call", placeholder: "e.g. weekdays after 6 pm", hint: "Optional." },
     { name: "question", label: "What would you like help with?", type: "textarea", placeholder: "Your background and what you want to achieve" },
   ],
-  "academy-enrolment": [
+  "academy-enrollment": [
     { name: "name", label: "Full name (as on certificate)", required: true, autoComplete: "name", half: true },
     { name: "whatsapp", label: "WhatsApp number", type: "tel", required: true, autoComplete: "tel", placeholder: "10-digit mobile", half: true },
     { name: "email", label: "Email", type: "email", required: true, autoComplete: "email", half: true },

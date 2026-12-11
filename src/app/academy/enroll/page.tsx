@@ -1,32 +1,32 @@
 import { CreditCard, ShieldCheck } from "lucide-react";
 import { Breadcrumbs, Container, JsonLd } from "@/components/ui";
-import { AcademyPageHero, PriceCard } from "@/components/academy";
+import { AcademyPageHero, PriceCard, SyllabusNote } from "@/components/academy";
 import { EnquiryForm } from "@/components/EnquiryForm";
 import { breadcrumbLd, pageMeta } from "@/lib/seo";
 import { academyConfig, inr } from "@/config/site";
 
 export const metadata = pageMeta({
-  title: "Enrol — Practical Digital Marketing Programme",
+  title: "Enroll — Practical Digital Marketing Programme",
   description: "Reserve your seat in the Digital Avasa Academy practical digital marketing programme. Launch price with live Telugu-led classes, projects and certificate.",
-  path: "/academy/enrol",
+  path: "/academy/enroll",
   mode: "academy",
 });
 
 const steps = [
-  { t: "Reserve your seat", b: "Fill the enrolment form below." },
+  { t: "Reserve your seat", b: "Fill the enrollment form below." },
   { t: "Confirmation call", b: "Our team confirms your batch, timings and answers any questions." },
   { t: "Secure payment", b: "Pay the programme fee through a secure payment link." },
   { t: "Welcome kit", b: "Receive your joining details and Telegram community access." },
 ];
 
-export default function EnrolPage() {
+export default function EnrollPage() {
   const p = academyConfig.programme;
   const pay = academyConfig.paymentUrl;
   return (
     <>
-      <JsonLd data={breadcrumbLd([{ name: "Academy", path: "/academy" }, { name: "Enrol", path: "/academy/enrol" }])} />
-      <AcademyPageHero eyebrow="Enrolment" title={<>Reserve your seat for <span className="text-blue">{inr(p.price)}</span>.</>} telugu="మీ సీటు ఇప్పుడే రిజర్వ్ చేసుకోండి." intro={`${p.name} — live, Telugu-led, practical. Fill the form and our team will confirm your batch and share the secure payment link.`}>
-        <Breadcrumbs items={[{ label: "Academy", href: "/academy" }, { label: "Enrol" }]} />
+      <JsonLd data={breadcrumbLd([{ name: "Academy", path: "/academy" }, { name: "Enroll", path: "/academy/enroll" }])} />
+      <AcademyPageHero eyebrow="Enrollment" title={<>Reserve your seat for <span className="text-blue">{inr(p.price)}</span>.</>} telugu="మీ సీటు ఇప్పుడే రిజర్వ్ చేసుకోండి." intro={`${p.name} — live, Telugu-led, practical. Fill the form and our team will confirm your batch and share the secure payment link.`}>
+        <Breadcrumbs items={[{ label: "Academy", href: "/academy" }, { label: "Enroll" }]} />
       </AcademyPageHero>
 
       <section className="py-16 lg:py-24">
@@ -44,22 +44,23 @@ export default function EnrolPage() {
         <Container className="mt-12 grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <div className="rounded-[2rem] bg-white p-6 ring-1 ring-line sm:p-10">
-              <h2 className="text-2xl font-semibold">Enrolment form</h2>
+              <h2 className="text-2xl font-semibold">Enrollment form</h2>
               <p className="mt-2 text-muted">Takes about a minute. No payment is taken on this form.</p>
               <div className="mt-8">
                 <EnquiryForm
-                  type="academy-enrolment"
+                  type="academy-enrollment"
                   defaults={{ programme: p.name }}
                   submitLabel="Reserve my seat"
                   successTitle="Your seat request is in!"
                   successBody="Our team will contact you on WhatsApp to confirm your batch and share the secure payment link."
-                  whatsappMessage={`Hi, I'd like to enrol in the ${p.name}.`}
+                  whatsappMessage={`Hi, I'd like to enroll in the ${p.name}.`}
                 />
               </div>
             </div>
           </div>
           <aside className="space-y-6 lg:col-span-5">
             <PriceCard compact showCta={false} />
+            <SyllabusNote />
             <div className="rounded-3xl bg-cloud p-6">
               {pay ? (
                 <>

@@ -11,21 +11,21 @@ export const stages: { id: Stage; name: string; telugu: string; line: string; ou
     name: "Launch",
     telugu: "ప్రారంభం",
     line: "Build the foundations and run your first real campaigns.",
-    outcome: "You can set up, launch and read a Meta Ads campaign on your own.",
+    outcome: "You can use AI tools and set up, launch and read a Meta Ads campaign on your own.",
   },
   {
     id: "growth",
     name: "Growth",
     telugu: "ఎదుగుదల",
     line: "Turn attention into leads, conversations and sales.",
-    outcome: "You can build a complete lead generation and follow-up system.",
+    outcome: "You can build, automate and report on a complete lead generation system.",
   },
   {
     id: "scale",
     name: "Scale",
     telugu: "విస్తరణ",
     line: "Build your brand and turn your skills into income.",
-    outcome: "You can present your work, pitch clients and plan your career path.",
+    outcome: "You have a portfolio, a capstone project and a plan to win clients or a job.",
   },
 ];
 
@@ -38,22 +38,31 @@ export type Module = {
 };
 
 export const modules: Module[] = [
-  { id: "m1", stage: "launch", title: "Digital Marketing Fundamentals", learn: ["How customers discover and decide online", "Channels: social, search, WhatsApp, email", "Funnels, KPIs and the numbers that matter"], practice: "Map the customer journey of a real local business." },
-  { id: "m2", stage: "launch", title: "Meta Ads", learn: ["Business Manager, ad accounts and pages", "Campaign objectives and when to use them", "Pixel, events and basic tracking"], practice: "Set up a complete Business Manager and ad account structure." },
-  { id: "m3", stage: "launch", title: "Facebook & Instagram Advertising", learn: ["Placements, formats and Reels ads", "Advantage+ and manual set-ups", "Budgets and bidding basics"], practice: "Plan a campaign for a given business brief." },
-  { id: "m4", stage: "launch", title: "Campaign Creation & Management", learn: ["Building campaigns step by step", "Reading results and diagnosing problems", "Optimising without breaking learning"], practice: "Build and review a full campaign in Ads Manager." },
-  { id: "m5", stage: "launch", title: "Audience Targeting", learn: ["Core, custom and lookalike audiences", "Retargeting website and video viewers", "Targeting for Telugu-speaking markets"], practice: "Create an audience plan for three different businesses." },
-  { id: "m6", stage: "growth", title: "Lead Generation", learn: ["Instant forms vs landing pages", "Qualifying questions that improve lead quality", "Sending leads to Sheets and CRM"], practice: "Build a lead form campaign with lead routing." },
-  { id: "m7", stage: "growth", title: "Ad Creatives & Copywriting", learn: ["Hooks, angles and offers that get attention", "Writing ads in Telugu and English", "Using AI tools for creative variations"], practice: "Write and design a set of ad variations for testing." },
-  { id: "m8", stage: "growth", title: "WhatsApp Marketing", learn: ["WhatsApp Business vs API", "Click-to-WhatsApp ads", "Broadcasts, catalogues and opt-in rules"], practice: "Set up a WhatsApp Business profile ready for selling." },
-  { id: "m9", stage: "growth", title: "WhatsApp Automation", learn: ["Auto-replies and quick replies", "Chatbot flows for lead qualifying", "Connecting WhatsApp to your tools"], practice: "Build an automated WhatsApp lead-qualifying flow." },
-  { id: "m10", stage: "growth", title: "Sales Funnels", learn: ["Funnel stages from stranger to customer", "Offers, lead magnets and landing pages", "Finding and fixing drop-off points"], practice: "Design a full funnel for a service business." },
-  { id: "m11", stage: "growth", title: "Email Marketing", learn: ["Building and segmenting lists", "Welcome and nurture sequences", "Deliverability basics"], practice: "Write a 5-email nurture sequence." },
-  { id: "m12", stage: "growth", title: "Business Lead Generation", learn: ["Lead generation for real estate, clinics, education and retail", "Cost-per-lead benchmarks and budgeting", "Working with sales teams on follow-up"], practice: "Present a lead generation plan for a chosen industry." },
-  { id: "m13", stage: "scale", title: "Personal Branding", learn: ["Positioning yourself as a marketer", "Content that shows your skills", "Instagram and LinkedIn for visibility"], practice: "Create your personal brand profile and first content set." },
-  { id: "m14", stage: "scale", title: "Resume & LinkedIn Optimisation", learn: ["A marketing resume that shows proof", "LinkedIn profile that recruiters find", "Presenting your projects as a portfolio"], practice: "Rebuild your resume and LinkedIn profile, reviewed by mentors." },
-  { id: "m15", stage: "scale", title: "Freelancing", learn: ["Packaging and pricing your services", "Proposals, contracts and invoices", "Managing client work and reporting"], practice: "Create your service menu, pricing and proposal template." },
-  { id: "m16", stage: "scale", title: "Client Acquisition", learn: ["Finding your first clients", "Outreach and discovery calls", "Turning one client into referrals"], practice: "Run a real outreach plan and pitch a business." },
+  // ── LAUNCH: foundations, AI and your first Meta campaigns ──
+  { id: "m1", stage: "launch", title: "Digital Marketing Fundamentals", learn: ["How customers discover, compare and buy online", "Channels: social, search, WhatsApp, email and marketplaces", "Funnels, KPIs and the numbers businesses care about"], practice: "Map the full customer journey of a real local business." },
+  { id: "m2", stage: "launch", title: "AI Tools for Marketers", learn: ["Using ChatGPT, Gemini and Claude for research, copy and planning", "Writing prompts that give usable marketing output", "Canva and AI tools for quick, on-brand designs"], practice: "Build your personal AI toolkit and prompt library for marketing tasks." },
+  { id: "m3", stage: "launch", title: "Meta Business Suite & Ads Manager Setup", learn: ["Business Portfolio, pages, ad accounts and access", "Meta Pixel, events and Conversions API basics", "Policies and avoiding common account restrictions"], practice: "Set up a complete, correctly connected Meta business account structure." },
+  { id: "m4", stage: "launch", title: "Facebook & Instagram Ads: Campaign Creation & Management", learn: ["Objectives, budgets, bidding and placements", "Advantage+ vs manual campaigns — when to use which", "Reading results, diagnosing problems and optimising"], practice: "Plan, build and review a full campaign in Ads Manager." },
+  { id: "m5", stage: "launch", title: "Audience Targeting & Retargeting", learn: ["Core, custom and lookalike audiences", "Retargeting website visitors, video viewers and engagers", "Targeting Telugu-speaking and local audiences"], practice: "Create audience plans for three different businesses." },
+  { id: "m6", stage: "launch", title: "Ad Creatives & Copywriting (with AI)", learn: ["Hooks, angles and offers that stop the scroll", "Writing ads in Telugu and English", "Making Reels and image ads with AI video and design tools"], practice: "Produce a set of 6 ad variations ready for A/B testing." },
+
+  // ── GROWTH: leads, conversations, automation and measurement ──
+  { id: "m7", stage: "growth", title: "Lead Generation Campaigns", learn: ["Instant forms vs landing pages", "Qualifying questions that improve lead quality", "Sending leads instantly to Google Sheets or a CRM"], practice: "Build a lead campaign with automatic lead routing." },
+  { id: "m8", stage: "growth", title: "Landing Pages Without Coding", learn: ["What makes a page convert: headline, offer, proof, CTA", "Building fast pages with no-code and AI website tools", "Connecting forms, WhatsApp and tracking"], practice: "Build and publish a working landing page for an offer." },
+  { id: "m9", stage: "growth", title: "WhatsApp Marketing", learn: ["WhatsApp Business app vs WhatsApp Business API", "Click-to-WhatsApp ads that start real conversations", "Catalogues, broadcasts and opt-in rules"], practice: "Set up a WhatsApp Business profile ready for selling." },
+  { id: "m10", stage: "growth", title: "WhatsApp Automation & Chatbots", learn: ["Auto-replies, quick replies and labels", "Chatbot flows that qualify leads 24/7", "Connecting WhatsApp to sheets, CRMs and other tools"], practice: "Build an automated WhatsApp lead-qualifying flow." },
+  { id: "m11", stage: "growth", title: "Sales Funnels", learn: ["Funnel stages from stranger to paying customer", "Offers, lead magnets and follow-up sequences", "Finding and fixing drop-off points"], practice: "Design a complete funnel for a service business." },
+  { id: "m12", stage: "growth", title: "Email Marketing & Automation", learn: ["Building and segmenting an email list", "Welcome and nurture sequences that sell", "Deliverability basics so emails reach the inbox"], practice: "Write and set up a 5-email nurture sequence." },
+  { id: "m13", stage: "growth", title: "Google Ads Essentials: Search & YouTube", learn: ["How search ads work: keywords, match types, bidding", "Writing search ads and setting up conversion tracking", "When to use Google vs Meta for a business"], practice: "Plan a search campaign with keywords and ad copy for a local business." },
+  { id: "m14", stage: "growth", title: "Analytics & Reporting", learn: ["Reading Meta Ads and Google Analytics 4 reports", "Cost per lead, ROAS and the metrics clients ask about", "Building a simple client dashboard in Looker Studio or Sheets"], practice: "Create a monthly performance report from real campaign data." },
+  { id: "m15", stage: "growth", title: "Business Lead Generation by Industry", learn: ["Playbooks for real estate, clinics, education and local retail", "Budgeting and realistic cost-per-lead expectations", "Working with sales teams on fast follow-up"], practice: "Present a lead generation plan for a chosen industry." },
+
+  // ── SCALE: brand, career, clients and income ──
+  { id: "m16", stage: "scale", title: "Personal Branding & Instagram Growth", learn: ["Positioning yourself as a marketer", "Reels and content that show your skills", "Using Instagram and LinkedIn to get noticed"], practice: "Launch your personal brand profile and first content set." },
+  { id: "m17", stage: "scale", title: "Resume, LinkedIn & Portfolio", learn: ["A marketing resume built on proof, not claims", "A LinkedIn profile recruiters find", "Turning your assignments into a portfolio"], practice: "Rebuild your resume, LinkedIn profile and portfolio, reviewed by mentors." },
+  { id: "m18", stage: "scale", title: "Freelancing", learn: ["Packaging and pricing your services", "Proposals, agreements, invoices and payments", "Managing client work and reporting"], practice: "Create your service menu, pricing and proposal template." },
+  { id: "m19", stage: "scale", title: "Client Acquisition & Agency Basics", learn: ["Finding your first clients locally and online", "Outreach, discovery calls and closing", "Growing from freelancer to a small agency"], practice: "Run a real outreach plan and pitch a business." },
+  { id: "m20", stage: "scale", title: "Capstone Project", learn: ["Bring every skill together in one complete plan", "Strategy, ads, funnel, automation and reporting", "Present your work like you would to a client"], practice: "Build and present an end-to-end marketing plan for a real or given business." },
 ];
 
 export const learningExperience = [
@@ -67,6 +76,7 @@ export const learningExperience = [
   { icon: "Send", title: "Telegram learning community", body: "A private group for updates, resources and help from batchmates and mentors." },
   { icon: "Infinity", title: "24-month learning access", body: "Recordings and materials stay available for 24 months, so you can revise whenever you need." },
   { icon: "Award", title: "Project-based certificate", body: "Your certificate is earned by completing the assignments and projects, not just by attending." },
+  { icon: "Target", title: "Certification guidance", body: "Guidance to prepare for the free official Meta and Google Ads certification exams alongside the programme." },
 ];
 
 export const audiences = [
@@ -80,14 +90,18 @@ export const audiences = [
 ];
 
 export const skills = [
+  "AI tools for marketing",
   "Meta Ads campaign setup",
   "Audience research & targeting",
   "Lead generation systems",
   "Ad copywriting in Telugu & English",
-  "Creative testing with AI tools",
+  "AI-made ad creatives & Reels",
+  "No-code landing pages",
   "WhatsApp marketing & automation",
   "Sales funnel design",
   "Email marketing",
+  "Google Ads basics",
+  "Analytics & client reporting",
   "Personal branding",
   "Client acquisition & freelancing",
 ];
@@ -128,6 +142,7 @@ export const academyFaqs = [
   { q: "Do you guarantee a job or income?", a: "No. We don't promise jobs, placements or income, because outcomes depend on your effort and the market. What we promise is practical training, real projects, deadlines and support. Learners who want placement support can connect with our parent company, HireVista Careers." },
   { q: "Will I need to spend money on ads during the course?", a: "Some practical exercises are best done with a small ad budget, but we'll tell you upfront and show you alternatives where possible." },
   { q: "What if I miss a class?", a: "Every class is recorded. Watch the recording, finish the assignment and bring questions to the weekly doubt-clearing session." },
-  { q: "How do I pay and enrol?", a: "Fill the enrolment form or message us on WhatsApp. Our team confirms your batch and shares the secure payment link. After payment you receive your welcome details and Telegram community access." },
+  { q: "How do I pay and enroll?", a: "Fill the enrollment form or message us on WhatsApp. Our team confirms your batch and shares the secure payment link. After payment you receive your welcome details and Telegram community access." },
   { q: "Can I pay in instalments?", a: "Ask an advisor. Payment options will be shared when you enquire." },
+  { q: "Can the syllabus change?", a: "Yes. Digital marketing platforms change often, so we review the syllabus regularly. Modules, tools, order, schedules and batch details may be updated at any time, without prior notice, to keep the programme current. The overall learning outcomes stay the same." },
 ];

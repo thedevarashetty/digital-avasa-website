@@ -133,7 +133,7 @@ export function AcademyFooter() {
                 { label: "Digital Marketing Programme", href: "/academy/digital-marketing" },
                 { label: "Detailed curriculum", href: "/academy/digital-marketing/curriculum" },
                 { label: "Learning experience", href: "/academy/learning-experience" },
-                { label: "Enrol", href: "/academy/enrol" },
+                { label: "Enroll", href: "/academy/enroll" },
               ]}
             />
             <Col

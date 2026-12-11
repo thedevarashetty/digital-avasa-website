@@ -16,7 +16,7 @@ export default function Privacy() {
       </ul>
       <h2>How we use it</h2>
       <ul>
-        <li>To respond to your enquiry, consultation request or enrolment request.</li>
+        <li>To respond to your enquiry, consultation request or enrollment request.</li>
         <li>To contact you on WhatsApp, phone or email about the service or programme you asked about.</li>
         <li>To understand how the website is used and improve it.</li>
       </ul>

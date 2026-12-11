@@ -2,7 +2,7 @@ import { z } from "zod";
 import { services } from "@/content/studio";
 import { studioConfig } from "@/config/site";
 
-export const enquiryTypes = ["studio-project", "academy-programme", "academy-consultation", "academy-enrolment"] as const;
+export const enquiryTypes = ["studio-project", "academy-programme", "academy-consultation", "academy-enrollment"] as const;
 export type EnquiryType = (typeof enquiryTypes)[number];
 
 const name = z.string().trim().min(2, "Please enter your name").max(80, "That name is too long");
@@ -53,7 +53,7 @@ export const schemas = {
     preferredTime: opt(60),
     question: opt(1000),
   }),
-  "academy-enrolment": z.object({
+  "academy-enrollment": z.object({
     name,
     whatsapp,
     email,
@@ -68,7 +68,7 @@ export const enquiryLabels: Record<EnquiryType, string> = {
   "studio-project": "Studio project enquiry",
   "academy-programme": "Academy programme enquiry",
   "academy-consultation": "Academy free consultation",
-  "academy-enrolment": "Academy enrolment request",
+  "academy-enrollment": "Academy enrollment request",
 };
 
 export const fieldLabels: Record<string, string> = {

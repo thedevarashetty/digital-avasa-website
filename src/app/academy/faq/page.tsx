@@ -18,7 +18,7 @@ export default function AcademyFaqPage() {
     <>
       <JsonLd data={faqLd(academyFaqs)} />
       <JsonLd data={breadcrumbLd([{ name: "Academy", path: "/academy" }, { name: "FAQs", path: "/academy/faq" }])} />
-      <AcademyPageHero eyebrow="FAQs" title="Honest answers before you enrol." telugu="మీ సందేహాలకు సమాధానాలు." intro="Can't find what you're looking for? Ask an advisor on WhatsApp — we're happy to help.">
+      <AcademyPageHero eyebrow="FAQs" title="Honest answers before you enroll." telugu="మీ సందేహాలకు సమాధానాలు." intro="Can't find what you're looking for? Ask an advisor on WhatsApp — we're happy to help.">
         <Breadcrumbs items={[{ label: "Academy", href: "/academy" }, { label: "FAQs" }]} />
       </AcademyPageHero>
       <section className="py-16 lg:py-24">

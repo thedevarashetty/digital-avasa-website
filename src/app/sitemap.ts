@@ -5,7 +5,7 @@ import { services } from "@/content/studio";
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
   const studio = ["", "/services", "/process", "/portfolio", "/about", "/contact"].map((p) => `/studio${p}`);
-  const academy = ["", "/programmes", "/digital-marketing", "/digital-marketing/curriculum", "/learning-experience", "/about", "/faq", "/contact", "/enrol"].map((p) => `/academy${p}`);
+  const academy = ["", "/programmes", "/digital-marketing", "/digital-marketing/curriculum", "/learning-experience", "/about", "/faq", "/contact", "/enroll"].map((p) => `/academy${p}`);
   const svc = services.map((s) => `/studio/services/${s.slug}`);
   return ["/", ...studio, ...svc, ...academy, "/privacy", "/terms"].map((path) => ({
     url: `${site.url}${path}`,

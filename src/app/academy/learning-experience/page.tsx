@@ -44,7 +44,7 @@ export default function LearningExperiencePage() {
 
       <section className="bg-cloud py-16 lg:py-24">
         <Container>
-          <SectionHeading eyebrow="What's included" title="Ten things that make the programme work." />
+          <SectionHeading eyebrow="What's included" title={`${learningExperience.length} things that make the programme work.`} />
           <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {learningExperience.map((l) => (
               <div key={l.title} data-reveal className="flex gap-5 rounded-3xl bg-white p-6 ring-1 ring-line">

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { Breadcrumbs, Button, Container, Eyebrow, Faq, JsonLd, SectionHeading } from "@/components/ui";
-import { AcademyCta, AcademyPageHero, PriceCard, StagePath } from "@/components/academy";
+import { AcademyCta, AcademyPageHero, PriceCard, StagePath, SyllabusNote } from "@/components/academy";
 import { Icon } from "@/components/Icon";
 import { academyFaqs, audiences, learningExperience, modules, skills, stages } from "@/content/academy";
 import { courseLd } from "@/lib/course";
@@ -33,7 +33,7 @@ export default function DigitalMarketingProgramme() {
       <JsonLd data={courseLd()} />
       <JsonLd data={breadcrumbLd([{ name: "Academy", path: "/academy" }, { name: "Programmes", path: "/academy/programmes" }, { name: p.name, path: "/academy/digital-marketing" }])} />
       <AcademyPageHero eyebrow="Flagship programme" title={p.name} telugu="తెలుగులో డిజిటల్ మార్కెటింగ్ — ప్రాక్టికల్‌గా." intro="Learn to plan and run Meta Ads, generate and qualify leads, automate WhatsApp follow-up, build funnels and win your first clients — through live classes, deadlines and real projects."
-        actions={<><Button href="/academy/enrol">Enrol now</Button><Button href="/academy/contact" variant="outline">Talk to an Advisor</Button></>}>
+        actions={<><Button href="/academy/enroll">Enroll now</Button><Button href="/academy/contact" variant="outline">Talk to an Advisor</Button></>}>
         <Breadcrumbs items={[{ label: "Academy", href: "/academy" }, { label: "Programmes", href: "/academy/programmes" }, { label: "Digital Marketing" }]} />
       </AcademyPageHero>
 
@@ -63,7 +63,7 @@ export default function DigitalMarketingProgramme() {
 
       <section className="bg-cloud py-16 lg:py-24">
         <Container>
-          <SectionHeading eyebrow="Structure" title="Three stages. Sixteen modules." />
+          <SectionHeading eyebrow="Structure" title={`Three stages. ${modules.length} modules.`} />
           <div className="mt-12"><StagePath /></div>
           <div className="mt-12 grid gap-4 lg:grid-cols-3">
             {stages.map((s) => (
@@ -75,6 +75,7 @@ export default function DigitalMarketingProgramme() {
               </div>
             ))}
           </div>
+          <SyllabusNote className="mt-10" />
           <div className="mt-10 text-center"><Button href="/academy/digital-marketing/curriculum" variant="blue">Open the detailed curriculum</Button></div>
         </Container>
       </section>
@@ -108,7 +109,7 @@ export default function DigitalMarketingProgramme() {
       <section className="py-16 lg:py-24">
         <Container className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <SectionHeading eyebrow="FAQs" title="Before you enrol" />
+            <SectionHeading eyebrow="FAQs" title="Before you enroll" />
             <Link href="/academy/faq" className="mt-6 inline-flex items-center gap-2 font-semibold text-blue">All FAQs <ArrowRight className="h-4 w-4" /></Link>
           </div>
           <div className="lg:col-span-8"><Faq items={academyFaqs.slice(0, 7)} /></div>

@@ -60,7 +60,7 @@ src/
 │   └── track.ts              ← GA4 + Meta Pixel lead events
 ├── components/
 │   ├── SiteHeader.tsx        ← Header, the STUDIO | ACADEMY switcher, transition curtain, mobile menu
-│   ├── EnquiryForm.tsx       ← All forms (Studio project, Academy enquiry/consultation/enrolment)
+│   ├── EnquiryForm.tsx       ← All forms (Studio project, Academy enquiry/consultation/enrollment)
 │   ├── Footers.tsx           ← Separate Studio and Academy footers
 │   ├── studio.tsx / academy.tsx  ← Mode-specific building blocks (heroes, cards, price card, CTAs)
 │   └── ui.tsx, Logo.tsx, …   ← Shared primitives
@@ -89,7 +89,7 @@ public/
 | `/studio/about` | `/academy/about` |
 | `/studio/contact` | `/academy/faq` |
 | | `/academy/contact` |
-| | `/academy/enrol` |
+| | `/academy/enroll` |
 
 Shared pages: `/` (gateway), `/privacy`, `/terms` and the 404 page.
 
@@ -120,7 +120,7 @@ Open **`src/config/site.ts`**. Every value marked `TODO(owner)` needs your confi
 | `studioConfig.consultationUrl` | empty | Calendly/Cal.com link adds a "Book a consultation" button |
 | `academyConfig.programme.price` / `referencePrice` | ₹4,999 / ₹14,999 | Change anytime; updates everywhere |
 | `programme.duration`, `nextBatch`, `classTimings` | not set ("Announced soon") | Fill in when the batch is fixed |
-| `academyConfig.paymentUrl` | empty | Add a Razorpay Payment Page/Link to show a "Pay securely" button on `/academy/enrol` |
+| `academyConfig.paymentUrl` | empty | Add a Razorpay Payment Page/Link to show a "Pay securely" button on `/academy/enroll` |
 
 Copy lives in `src/content/studio.ts` and `src/content/academy.ts`:
 
@@ -185,11 +185,11 @@ Tested on the production build (`next build` + `next start`) in Chrome, using au
 | Browser back and forward across modes | ✅ The switcher state follows history |
 | Mode remembered across visits (`/` → last mode) | ✅ |
 | Forms: required fields, invalid email/phone, focus on first error, acknowledgement checkbox | ✅ |
-| Forms: delivery to webhook (Studio project, enrolment, consultation) | ✅ Payloads received |
+| Forms: delivery to webhook (Studio project, enrollment, consultation) | ✅ Payloads received |
 | WhatsApp links | ✅ Correct number and pre-filled messages |
 | Mobile (320 / 360 / 390 px): no horizontal overflow on any page | ✅ |
 | Mobile menu: opens, closes on navigation, includes the switcher | ✅ |
-| Desktop 1440 px visual review: gateway, Studio home, Academy home, service, process, contact, curriculum, enrol, portfolio | ✅ |
+| Desktop 1440 px visual review: gateway, Studio home, Academy home, service, process, contact, curriculum, enroll, portfolio | ✅ |
 | Performance basics | ✅ Static pages, about 103–148 kB first-load JS, self-hosted fonts, SVG logos, no layout-shifting images |
 
 Bugs found and fixed during testing: the mobile menu was trapped inside the blurred header; the Academy hero overflowed on narrow phones; the transition curtain showed a sliver at rest; the switcher label was clipped at 320 px; and the logo was below the brand minimum width on small phones (the symbol is now used on its own there, as the guidelines specify).
@@ -216,4 +216,4 @@ Bugs found and fixed during testing: the mobile menu was trapped inside the blur
 4. Create the @digitalavasa social profiles and add them to the config.
 5. Add industry landing pages, for example `/studio/industries/real-estate`, to target local searches.
 6. Add a free resources/blog section for Academy SEO (Telugu-language guides).
-7. Later: student accounts, an LMS and automated enrolment (payment webhook → Telegram invite), built on the existing route structure.
+7. Later: student accounts, an LMS and automated enrollment (payment webhook → Telegram invite), built on the existing route structure.

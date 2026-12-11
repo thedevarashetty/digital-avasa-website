@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, Check } from "lucide-react";
+import { ArrowUpRight, Check, Info } from "lucide-react";
 import { Button, Container, Eyebrow } from "./ui";
 import { WhatsAppLink } from "./WhatsAppLink";
 import { Symbol } from "./Logo";
@@ -25,12 +25,13 @@ export function AcademyPageHero({ eyebrow, title, intro, telugu, children, actio
 
 const programmeFeatures = [
   "Live, instructor-led classes in Telugu",
-  "16 practical modules: Launch → Growth → Scale",
+  `${modules.length} practical modules: Launch → Growth → Scale`,
   "Compulsory assignments with deadlines",
   "Weekly doubt-clearing sessions",
   "Private Telegram learning community",
   "24 months access to recordings & materials",
   "Project-based completion certificate",
+  "Guidance for free Meta & Google Ads certifications",
 ];
 
 export function PriceCard({ compact = false, showCta = true }: { compact?: boolean; showCta?: boolean }) {
@@ -40,7 +41,7 @@ export function PriceCard({ compact = false, showCta = true }: { compact?: boole
     <div className="relative overflow-hidden rounded-[2rem] bg-navy p-7 text-white shadow-[0_30px_80px_-30px_rgb(15_27_61/0.6)] sm:p-9">
       <div aria-hidden="true" className="absolute -right-8 -top-8 h-40 w-24 rotate-45 bg-orange" />
       <p className="relative text-xs font-semibold uppercase tracking-[0.18em] text-orange">{p.priceLabel}</p>
-      <p className="relative mt-2 text-lg font-semibold">{p.name}</p>
+      <p className="relative mt-2 pr-16 text-lg font-semibold">{p.name}</p>
       <div className="relative mt-6 flex flex-wrap items-end gap-x-4 gap-y-1">
         <span className="text-5xl font-semibold tracking-tight sm:text-6xl">{inr(p.price)}</span>
         {p.referencePrice > p.price && (
@@ -72,13 +73,16 @@ export function PriceCard({ compact = false, showCta = true }: { compact?: boole
       )}
       {showCta && (
         <div className="relative mt-8 flex flex-col gap-3">
-          <Button href="/academy/enrol">Enrol now</Button>
+          <Button href="/academy/enroll">Enroll now</Button>
           <WhatsAppLink message={academyConfig.advisorWhatsappMessage} source="price-card" className="inline-flex items-center justify-center gap-2 rounded-full px-6 py-3 text-[15px] font-semibold text-white ring-1 ring-white/25 transition hover:bg-white/10">
             Talk to an Advisor
           </WhatsAppLink>
         </div>
       )}
-      <p className="relative mt-5 text-xs text-white/45">Prices in Indian rupees. Final fee and any applicable taxes are confirmed before payment.</p>
+      <p className="relative mt-5 text-xs leading-relaxed text-white/50">
+        The launch fee applies to early batches only and may be revised for future batches. Prices in Indian rupees; the final fee and any applicable
+        taxes are confirmed before payment.
+      </p>
     </div>
   );
 }
@@ -124,7 +128,7 @@ export function AcademyCta({ title = "Start learning digital marketing the pract
           <p lang="te" className="te mt-4 text-lg font-semibold text-white/85">మొదలుపెట్టడానికి ఇదే సరైన సమయం.</p>
           <p className="mt-4 text-lg leading-relaxed text-white/85">{body}</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Button href="/academy/enrol">Enrol now — {inr(academyConfig.programme.price)}</Button>
+            <Button href="/academy/enroll">Enroll now — {inr(academyConfig.programme.price)}</Button>
             <Button href="/academy/contact" variant="ghost-dark">Talk to an Advisor</Button>
           </div>
         </div>
@@ -149,5 +153,20 @@ export function CrossToStudio() {
         </Link>
       </Container>
     </section>
+  );
+}
+
+/** Professional disclaimer: the syllabus can change. Shown wherever the curriculum is described. */
+export function SyllabusNote({ className = "" }: { className?: string }) {
+  return (
+    <aside aria-label="Syllabus note" className={`flex gap-3 rounded-2xl border border-line bg-white p-5 text-sm leading-relaxed text-muted ${className}`}>
+      <Info className="mt-0.5 h-5 w-5 shrink-0 text-blue" aria-hidden="true" />
+      <p>
+        <span className="font-semibold text-navy">Syllabus note: </span>
+        Digital marketing platforms and tools change frequently, so we review this curriculum regularly. Digital Avasa Academy reserves the right to
+        update, add, remove or reorder modules, tools, schedules and batch details at any time, without prior notice, to keep the programme relevant.
+        Features of third-party platforms such as Meta, Google and WhatsApp are controlled by those companies and may change independently.
+      </p>
+    </aside>
   );
 }

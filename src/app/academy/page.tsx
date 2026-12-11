@@ -79,7 +79,7 @@ export default function AcademyHome() {
                   <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">{p.priceLabel}</p>
                   <p className="text-3xl font-semibold tracking-tight">{inr(p.price)} {p.referencePrice > p.price && <s className="ml-1 text-base font-medium text-muted decoration-orange decoration-2">{inr(p.referencePrice)}</s>}</p>
                 </div>
-                <Link href="/academy/enrol" className="inline-flex items-center gap-1.5 rounded-full bg-orange px-4 py-2.5 text-sm font-semibold text-navy">Enrol <ArrowRight className="h-4 w-4" /></Link>
+                <Link href="/academy/enroll" className="inline-flex items-center gap-1.5 rounded-full bg-orange px-4 py-2.5 text-sm font-semibold text-navy">Enroll <ArrowRight className="h-4 w-4" /></Link>
               </div>
             </div>
             <div aria-hidden="true" className="absolute -bottom-6 -left-6 z-0 h-24 w-24 rotate-45 rounded-xl bg-orange/90" />
@@ -140,7 +140,7 @@ export default function AcademyHome() {
           <div className="lg:col-span-6">
             <div className="grid grid-cols-2 gap-4">
               {[
-                { k: "16", v: "practical modules" },
+                { k: String(modules.length), v: "practical modules" },
                 { k: "3", v: "stages: Launch, Growth, Scale" },
                 { k: "24", v: "months of learning access" },
                 { k: "Weekly", v: "doubt-clearing sessions" },
@@ -178,6 +178,7 @@ export default function AcademyHome() {
                 </li>
               ))}
             </ol>
+            <p className="mt-6 text-xs leading-relaxed text-muted">The syllabus is reviewed regularly and may be updated at any time to keep pace with platform and industry changes.</p>
           </div>
         </Container>
       </section>
@@ -205,7 +206,7 @@ export default function AcademyHome() {
             <SectionHeading eyebrow="The learning experience" title="Structured like a real job. Supported like a classroom." />
             <Button href="/academy/learning-experience" variant="outline" className="shrink-0 self-start lg:self-auto">How learning works</Button>
           </div>
-          <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+          <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {learningExperience.map((l) => (
               <div key={l.title} data-reveal className="rounded-3xl bg-white p-6 ring-1 ring-line">
                 <Icon name={l.icon} className="h-6 w-6 text-blue" />

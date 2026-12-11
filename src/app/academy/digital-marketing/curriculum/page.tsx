@@ -1,6 +1,6 @@
 import { CheckCircle2, ClipboardList } from "lucide-react";
 import { Breadcrumbs, Button, Container, JsonLd } from "@/components/ui";
-import { AcademyCta, AcademyPageHero } from "@/components/academy";
+import { AcademyCta, AcademyPageHero, SyllabusNote } from "@/components/academy";
 import { modules, stages } from "@/content/academy";
 import { breadcrumbLd, pageMeta } from "@/lib/seo";
 
@@ -16,8 +16,8 @@ export default function CurriculumPage() {
   return (
     <>
       <JsonLd data={breadcrumbLd([{ name: "Academy", path: "/academy" }, { name: "Digital Marketing Programme", path: "/academy/digital-marketing" }, { name: "Curriculum", path: "/academy/digital-marketing/curriculum" }])} />
-      <AcademyPageHero eyebrow="Detailed curriculum" title="Sixteen modules. Sixteen things you'll actually do." telugu="ప్రతి మాడ్యూల్‌కి ఒక ప్రాక్టికల్ అసైన్‌మెంట్." intro="Every module combines live teaching with a compulsory practical assignment and a deadline. Here's exactly what's covered."
-        actions={<><Button href="/academy/enrol">Enrol now</Button><Button href="/academy/contact" variant="outline">Talk to an Advisor</Button></>}>
+      <AcademyPageHero eyebrow="Detailed curriculum" title={`${modules.length} modules. ${modules.length} things you'll actually do.`} telugu="ప్రతి మాడ్యూల్‌కి ఒక ప్రాక్టికల్ అసైన్‌మెంట్." intro="Every module combines live teaching with a compulsory practical assignment and a deadline. Here's exactly what's covered."
+        actions={<><Button href="/academy/enroll">Enroll now</Button><Button href="/academy/contact" variant="outline">Talk to an Advisor</Button></>}>
         <Breadcrumbs items={[{ label: "Academy", href: "/academy" }, { label: "Digital Marketing", href: "/academy/digital-marketing" }, { label: "Curriculum" }]} />
       </AcademyPageHero>
 
@@ -64,6 +64,9 @@ export default function CurriculumPage() {
           </Container>
         </section>
       ))}
+      <section className="pb-16">
+        <Container><SyllabusNote /></Container>
+      </section>
       <AcademyCta />
     </>
   );
