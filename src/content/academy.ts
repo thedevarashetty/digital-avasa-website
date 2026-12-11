@@ -38,10 +38,11 @@ export const stageModuleCounts: Record<Stage, number> = { launch: 6, growth: 10,
 
 /** A few modules shown openly to build interest. Everything else stays locked. */
 export const curriculumTeaser: { id: string; stage: Stage; title: string; promise: string }[] = [
+  { id: "m1", stage: "launch", title: "The 2026 Digital Marketing Playbook", promise: "See how businesses actually win customers online today — and where you fit in." },
   { id: "m2", stage: "launch", title: "Your AI Marketing Toolkit", promise: "Do in one hour what used to take a marketer a full day." },
-  { id: "m4", stage: "launch", title: "Meta Ads in the Andromeda Era", promise: "Run Meta campaigns the way the 2026 algorithm actually rewards." },
+  { id: "m7", stage: "growth", title: "Lead Generation Systems", promise: "Turn ad clicks into qualified leads that sales teams actually want." },
   { id: "m9", stage: "growth", title: "WhatsApp Marketing that Sells", promise: "Sell where your customers already spend their day — properly." },
-  { id: "m14", stage: "growth", title: "Local SEO, Google Business Profile & AI Search", promise: "Get businesses found on Google Maps — and recommended by AI assistants." },
+  { id: "m17", stage: "scale", title: "Personal Brand & Content Engine", promise: "Become the marketer people come to — not the one who chases." },
   { id: "m19", stage: "scale", title: "Freelancing & Client Acquisition", promise: "Turn your skills into your first paying clients." },
 ];
 

@@ -51,57 +51,62 @@ export function CurriculumGate({
 /* ───────────── LOCKED ───────────── */
 
 function Locked({ stages, teaser, counts, total, onUnlocked }: { stages: StageInfo[]; teaser: Teaser[]; counts: Record<Stage, number>; total: number; onUnlocked: (c: FullModule[]) => void }) {
-  let n = 0;
+  let start = 0;
   return (
     <div className="grid gap-10 lg:grid-cols-12">
       <div className="space-y-12 lg:col-span-7">
         {stages.map((s, si) => {
-          const open = teaser.filter((t) => t.stage === s.id);
-          const locked = Math.max(0, counts[s.id] - open.length);
+          const first = start + 1;
+          start += counts[s.id];
+          const numbers = Array.from({ length: counts[s.id] }, (_, i) => first + i);
+          const lockedCount = numbers.filter((n) => !teaser.some((t) => t.id === `m${n}`)).length;
           return (
             <section key={s.id} aria-labelledby={`stage-${s.id}`}>
-              <div className="flex items-end justify-between gap-4 border-b border-line pb-4">
-                <div>
-                  <p className="text-xs font-semibold uppercase tracking-[0.18em] text-blue">Stage {si + 1} · {counts[s.id]} modules</p>
-                  <h3 id={`stage-${s.id}`} className="mt-1 text-3xl font-semibold tracking-tight">{s.name}</h3>
-                  <p className="mt-1 text-muted">{s.line}</p>
-                </div>
+              <div className="border-b border-line pb-4">
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-blue">Stage {si + 1} · Modules {String(first).padStart(2, "0")}–{String(start).padStart(2, "0")}</p>
+                <h3 id={`stage-${s.id}`} className="mt-1 text-3xl font-semibold tracking-tight">{s.name}</h3>
+                <p className="mt-1 text-muted">{s.line}</p>
               </div>
-              <ul className="mt-5 space-y-3">
-                {open.map((t) => {
-                  n++;
+              <ol className="mt-5 space-y-3">
+                {numbers.map((n) => {
+                  const t = teaser.find((x) => x.id === `m${n}`);
+                  const num = String(n).padStart(2, "0");
+                  if (t)
+                    return (
+                      <li key={n} className="flex items-start gap-4 rounded-2xl bg-white p-5 ring-1 ring-line">
+                        <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-navy text-sm font-semibold text-white">{num}</span>
+                        <div className="min-w-0">
+                          <p className="flex flex-wrap items-center gap-2 font-semibold">
+                            {t.title}
+                            <span className="rounded-full bg-orange-50 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-orange-600">Preview</span>
+                          </p>
+                          <p className="mt-1 text-[15px] text-muted">{t.promise}</p>
+                        </div>
+                      </li>
+                    );
                   return (
-                    <li key={t.id} className="flex items-start gap-4 rounded-2xl bg-white p-5 ring-1 ring-line">
-                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-navy text-sm font-semibold text-white">{t.id.slice(1).padStart(2, "0")}</span>
-                      <div className="min-w-0">
-                        <p className="flex flex-wrap items-center gap-2 font-semibold">
-                          {t.title}
-                          <span className="rounded-full bg-orange-50 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wider text-orange-600">Preview</span>
-                        </p>
-                        <p className="mt-1 text-[15px] text-muted">{t.promise}</p>
+                    <li key={n} className="flex items-center gap-4 rounded-2xl bg-cloud p-5 ring-1 ring-line">
+                      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white text-sm font-semibold text-navy/40 ring-1 ring-line">{num}</span>
+                      <div aria-hidden="true" className="flex-1 space-y-2 blur-[3px] select-none">
+                        <div className="h-3.5 rounded-full bg-navy/15" style={{ width: `${50 + ((n * 17) % 38)}%` }} />
+                        <div className="h-3 rounded-full bg-navy/10" style={{ width: `${68 + ((n * 11) % 27)}%` }} />
                       </div>
+                      <span className="flex shrink-0 items-center gap-1.5 text-xs font-semibold text-navy/45">
+                        <Lock className="h-4 w-4 text-orange-600" /> <span className="hidden sm:inline">Locked</span>
+                      </span>
+                      <span className="sr-only">Module {num} — locked. Unlock the full curriculum to see it.</span>
                     </li>
                   );
                 })}
-                {Array.from({ length: locked }).map((_, i) => (
-                  <li key={i} aria-hidden="true" className="flex items-center gap-4 rounded-2xl bg-cloud p-5 ring-1 ring-line">
-                    <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-white text-navy/30 ring-1 ring-line"><Lock className="h-4 w-4" /></span>
-                    <div className="flex-1 space-y-2 blur-[3px] select-none">
-                      <div className="h-3.5 rounded-full bg-navy/15" style={{ width: `${55 + ((i * 17) % 35)}%` }} />
-                      <div className="h-3 rounded-full bg-navy/10" style={{ width: `${70 + ((i * 11) % 25)}%` }} />
-                    </div>
-                  </li>
-                ))}
-              </ul>
-              {locked > 0 && (
-                <p className="mt-3 flex items-center gap-2 text-sm font-medium text-muted">
-                  <Lock className="h-4 w-4 text-orange-600" /> {locked} more {s.name} module{locked > 1 ? "s" : ""} in the full curriculum
+              </ol>
+              {lockedCount > 0 && (
+                <p className="mt-3 text-sm font-medium text-muted">
+                  {lockedCount} of {counts[s.id]} {s.name} modules are locked — unlock to see every lesson.
                 </p>
               )}
             </section>
           );
         })}
-        <p className="sr-only">{n} of {total} modules shown. Unlock the full curriculum to see every module.</p>
       </div>
 
       <aside className="lg:col-span-5">
