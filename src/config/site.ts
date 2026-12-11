@@ -28,7 +28,7 @@ export const site = {
   serviceAreas: ["Telangana", "Andhra Pradesh"],
 
   /** Public site URL — used for canonical links, sitemap and social previews. */
-  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://digitalavasa.com").replace(/\/$/, ""), // TODO(owner): confirm final domain
+  url: (process.env.NEXT_PUBLIC_SITE_URL || "https://digital-avasa-website.vercel.app").replace(/\/$/, ""), // TODO(owner): switch to your own domain (e.g. https://digitalavasa.com) once connected in Vercel
 
   contact: {
     email: "info@hirevistacareers.in", // TODO(owner): switch to a @digitalavasa address when ready
