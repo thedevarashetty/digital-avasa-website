@@ -20,7 +20,7 @@ type Field = {
   hint?: string;
 };
 
-const fieldSets: Record<EnquiryType, Field[]> = {
+const fieldSets: Record<Exclude<EnquiryType, "academy-curriculum">, Field[]> = {
   "studio-project": [
     { name: "name", label: "Your name", required: true, autoComplete: "name", half: true },
     { name: "business", label: "Business name", required: true, autoComplete: "organization", half: true },
@@ -67,7 +67,7 @@ export function EnquiryForm({
   successBody = "Our team will contact you on WhatsApp or email, usually within one working day.",
   whatsappMessage,
 }: {
-  type: EnquiryType;
+  type: Exclude<EnquiryType, "academy-curriculum">;
   tone?: "light" | "dark";
   defaults?: Record<string, string>;
   submitLabel?: string;

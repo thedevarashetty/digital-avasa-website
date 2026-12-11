@@ -4,6 +4,7 @@ import { Logo } from "./Logo";
 import { SocialLinks } from "./Social";
 import { WhatsAppLink } from "./WhatsAppLink";
 import { Container } from "./ui";
+import { FooterTeluguLine } from "./FooterTeluguLine";
 import { academyConfig, site, studioConfig } from "@/config/site";
 import { services } from "@/content/studio";
 
@@ -121,7 +122,7 @@ export function AcademyFooter() {
             <p className="mt-6 max-w-sm leading-relaxed text-muted">
               Practical, Telugu-first digital marketing education for students, professionals, freelancers and business owners.
             </p>
-            <p className="te mt-3 text-sm text-muted" lang="te">తెలుగులో నేర్చుకోండి. నిజమైన పనితో ఎదగండి.</p>
+            <FooterTeluguLine />
             <SocialLinks className="mt-6 text-navy" />
           </div>
           <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-8">

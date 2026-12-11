@@ -29,40 +29,42 @@ export const stages: { id: Stage; name: string; telugu: string; line: string; ou
   },
 ];
 
-export type Module = {
-  id: string;
-  stage: Stage;
-  title: string;
-  learn: string[];
-  practice: string;
-};
+/**
+ * PUBLIC curriculum teaser. The full module-by-module curriculum lives in
+ * src/content/curriculum.ts (server-only) and is unlocked by a lead form.
+ */
+export const moduleCount = 20;
+export const stageModuleCounts: Record<Stage, number> = { launch: 6, growth: 10, scale: 4 };
 
-export const modules: Module[] = [
-  // ── LAUNCH: foundations, AI and your first Meta campaigns ──
-  { id: "m1", stage: "launch", title: "Digital Marketing Fundamentals", learn: ["How customers discover, compare and buy online", "Channels: social, search, WhatsApp, email and marketplaces", "Funnels, KPIs and the numbers businesses care about"], practice: "Map the full customer journey of a real local business." },
-  { id: "m2", stage: "launch", title: "AI Tools for Marketers", learn: ["Using ChatGPT, Gemini and Claude for research, copy and planning", "Writing prompts that give usable marketing output", "Canva and AI tools for quick, on-brand designs"], practice: "Build your personal AI toolkit and prompt library for marketing tasks." },
-  { id: "m3", stage: "launch", title: "Meta Business Suite & Ads Manager Setup", learn: ["Business Portfolio, pages, ad accounts and access", "Meta Pixel, events and Conversions API basics", "Policies and avoiding common account restrictions"], practice: "Set up a complete, correctly connected Meta business account structure." },
-  { id: "m4", stage: "launch", title: "Facebook & Instagram Ads: Campaign Creation & Management", learn: ["Objectives, budgets, bidding and placements", "Advantage+ vs manual campaigns — when to use which", "Reading results, diagnosing problems and optimising"], practice: "Plan, build and review a full campaign in Ads Manager." },
-  { id: "m5", stage: "launch", title: "Audience Targeting & Retargeting", learn: ["Core, custom and lookalike audiences", "Retargeting website visitors, video viewers and engagers", "Targeting Telugu-speaking and local audiences"], practice: "Create audience plans for three different businesses." },
-  { id: "m6", stage: "launch", title: "Ad Creatives & Copywriting (with AI)", learn: ["Hooks, angles and offers that stop the scroll", "Writing ads in Telugu and English", "Making Reels and image ads with AI video and design tools"], practice: "Produce a set of 6 ad variations ready for A/B testing." },
+/** A few modules shown openly to build interest. Everything else stays locked. */
+export const curriculumTeaser: { id: string; stage: Stage; title: string; promise: string }[] = [
+  { id: "m2", stage: "launch", title: "Your AI Marketing Toolkit", promise: "Do in one hour what used to take a marketer a full day." },
+  { id: "m4", stage: "launch", title: "Meta Ads in the Andromeda Era", promise: "Run Meta campaigns the way the 2026 algorithm actually rewards." },
+  { id: "m9", stage: "growth", title: "WhatsApp Marketing that Sells", promise: "Sell where your customers already spend their day — properly." },
+  { id: "m14", stage: "growth", title: "Local SEO, Google Business Profile & AI Search", promise: "Get businesses found on Google Maps — and recommended by AI assistants." },
+  { id: "m19", stage: "scale", title: "Freelancing & Client Acquisition", promise: "Turn your skills into your first paying clients." },
+];
 
-  // ── GROWTH: leads, conversations, automation and measurement ──
-  { id: "m7", stage: "growth", title: "Lead Generation Campaigns", learn: ["Instant forms vs landing pages", "Qualifying questions that improve lead quality", "Sending leads instantly to Google Sheets or a CRM"], practice: "Build a lead campaign with automatic lead routing." },
-  { id: "m8", stage: "growth", title: "Landing Pages Without Coding", learn: ["What makes a page convert: headline, offer, proof, CTA", "Building fast pages with no-code and AI website tools", "Connecting forms, WhatsApp and tracking"], practice: "Build and publish a working landing page for an offer." },
-  { id: "m9", stage: "growth", title: "WhatsApp Marketing", learn: ["WhatsApp Business app vs WhatsApp Business API", "Click-to-WhatsApp ads that start real conversations", "Catalogues, broadcasts and opt-in rules"], practice: "Set up a WhatsApp Business profile ready for selling." },
-  { id: "m10", stage: "growth", title: "WhatsApp Automation & Chatbots", learn: ["Auto-replies, quick replies and labels", "Chatbot flows that qualify leads 24/7", "Connecting WhatsApp to sheets, CRMs and other tools"], practice: "Build an automated WhatsApp lead-qualifying flow." },
-  { id: "m11", stage: "growth", title: "Sales Funnels", learn: ["Funnel stages from stranger to paying customer", "Offers, lead magnets and follow-up sequences", "Finding and fixing drop-off points"], practice: "Design a complete funnel for a service business." },
-  { id: "m12", stage: "growth", title: "Email Marketing & Automation", learn: ["Building and segmenting an email list", "Welcome and nurture sequences that sell", "Deliverability basics so emails reach the inbox"], practice: "Write and set up a 5-email nurture sequence." },
-  { id: "m13", stage: "growth", title: "Google Ads Essentials: Search & YouTube", learn: ["How search ads work: keywords, match types, bidding", "Writing search ads and setting up conversion tracking", "When to use Google vs Meta for a business"], practice: "Plan a search campaign with keywords and ad copy for a local business." },
-  { id: "m14", stage: "growth", title: "Analytics & Reporting", learn: ["Reading Meta Ads and Google Analytics 4 reports", "Cost per lead, ROAS and the metrics clients ask about", "Building a simple client dashboard in Looker Studio or Sheets"], practice: "Create a monthly performance report from real campaign data." },
-  { id: "m15", stage: "growth", title: "Business Lead Generation by Industry", learn: ["Playbooks for real estate, clinics, education and local retail", "Budgeting and realistic cost-per-lead expectations", "Working with sales teams on fast follow-up"], practice: "Present a lead generation plan for a chosen industry." },
+/** Why this curriculum is different — public hooks (no detail). */
+export const curriculumHighlights = [
+  { title: "Built for 2026, not recycled", body: "Covers Meta's Andromeda-era Advantage+ campaigns, Google's AI Max for Search and WhatsApp's per-message pricing — changes most courses haven't caught up with." },
+  { title: "AI in every module", body: "Research, copy, creatives, Reels, chatbots and reporting — done faster with AI, the way working marketers do it now." },
+  { title: "Found by AI assistants", body: "How businesses get recommended by ChatGPT, Gemini and Google's AI answers, alongside classic local SEO." },
+  { title: "Real systems, not theory", body: "Lead pipelines, WhatsApp bots, landing pages and dashboards you actually build and keep." },
+  { title: "Industry playbooks", body: "Real estate, clinics, education, retail and D2C — walk into any client meeting with a plan." },
+  { title: "From skills to income", body: "Portfolio, certifications guidance, freelancing, pricing, proposals and client acquisition." },
+];
 
-  // ── SCALE: brand, career, clients and income ──
-  { id: "m16", stage: "scale", title: "Personal Branding & Instagram Growth", learn: ["Positioning yourself as a marketer", "Reels and content that show your skills", "Using Instagram and LinkedIn to get noticed"], practice: "Launch your personal brand profile and first content set." },
-  { id: "m17", stage: "scale", title: "Resume, LinkedIn & Portfolio", learn: ["A marketing resume built on proof, not claims", "A LinkedIn profile recruiters find", "Turning your assignments into a portfolio"], practice: "Rebuild your resume, LinkedIn profile and portfolio, reviewed by mentors." },
-  { id: "m18", stage: "scale", title: "Freelancing", learn: ["Packaging and pricing your services", "Proposals, agreements, invoices and payments", "Managing client work and reporting"], practice: "Create your service menu, pricing and proposal template." },
-  { id: "m19", stage: "scale", title: "Client Acquisition & Agency Basics", learn: ["Finding your first clients locally and online", "Outreach, discovery calls and closing", "Growing from freelancer to a small agency"], practice: "Run a real outreach plan and pitch a business." },
-  { id: "m20", stage: "scale", title: "Capstone Project", learn: ["Bring every skill together in one complete plan", "Strategy, ads, funnel, automation and reporting", "Present your work like you would to a client"], practice: "Build and present an end-to-end marketing plan for a real or given business." },
+/** What learners leave with — shown publicly. */
+export const walkAwayWith = [
+  "A capstone case study for your portfolio",
+  "A working ad-to-sheet lead pipeline",
+  "A live landing page",
+  "A WhatsApp chatbot you can demo",
+  "A client reporting dashboard",
+  "50+ tested AI marketing prompts",
+  "A freelance kit: service menu, pricing, proposal",
+  "Industry playbooks you can pitch with",
 ];
 
 export const learningExperience = [
@@ -91,6 +93,7 @@ export const audiences = [
 
 export const skills = [
   "AI tools for marketing",
+  "Advantage+ campaigns",
   "Meta Ads campaign setup",
   "Audience research & targeting",
   "Lead generation systems",
@@ -100,7 +103,8 @@ export const skills = [
   "WhatsApp marketing & automation",
   "Sales funnel design",
   "Email marketing",
-  "Google Ads basics",
+  "Google Ads & AI Max",
+  "Local SEO & AI-search visibility",
   "Analytics & client reporting",
   "Personal branding",
   "Client acquisition & freelancing",

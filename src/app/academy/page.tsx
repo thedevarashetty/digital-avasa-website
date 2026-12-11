@@ -1,10 +1,10 @@
 import Link from "next/link";
-import { ArrowRight, Check, PlayCircle } from "lucide-react";
+import { ArrowRight, Check, Lock, PlayCircle } from "lucide-react";
 import { Button, Container, Eyebrow, Faq, JsonLd, SectionHeading } from "@/components/ui";
 import { AcademyCta, CrossToStudio, PriceCard, StagePath } from "@/components/academy";
 import { Icon } from "@/components/Icon";
 import { WhatsAppLink } from "@/components/WhatsAppLink";
-import { academyFaqs, audiences, learningExperience, methodology, modules, skills, stages, whyLearn } from "@/content/academy";
+import { academyFaqs, audiences, curriculumHighlights, curriculumTeaser, learningExperience, methodology, moduleCount, skills, stageModuleCounts, stages, whyLearn } from "@/content/academy";
 import { courseLd } from "@/lib/course";
 import { faqLd, pageMeta } from "@/lib/seo";
 import { academyConfig, inr } from "@/config/site";
@@ -69,7 +69,7 @@ export default function AcademyHome() {
                     <span className={`grid h-10 w-10 shrink-0 place-items-center rounded-xl text-sm font-semibold ${i === 0 ? "bg-blue text-white" : i === 1 ? "bg-navy text-white" : "bg-orange text-navy"}`}>{i + 1}</span>
                     <div className="min-w-0">
                       <p className="font-semibold">{s.name} <span lang="te" className="te text-sm font-normal text-muted">· {s.telugu}</span></p>
-                      <p className="truncate text-sm text-muted">{modules.filter((m) => m.stage === s.id).map((m) => m.title).join(" · ")}</p>
+                      <p className="truncate text-sm text-muted">{stageModuleCounts[s.id]} modules · {s.line}</p>
                     </div>
                   </li>
                 ))}
@@ -77,7 +77,7 @@ export default function AcademyHome() {
               <div className="mt-7 flex items-end justify-between border-t border-dashed border-line pt-5">
                 <div>
                   <p className="text-xs font-semibold uppercase tracking-[0.14em] text-muted">{p.priceLabel}</p>
-                  <p className="text-3xl font-semibold tracking-tight">{inr(p.price)} {p.referencePrice > p.price && <s className="ml-1 text-base font-medium text-muted decoration-orange decoration-2">{inr(p.referencePrice)}</s>}</p>
+                  <p className="text-3xl font-semibold tracking-tight">{inr(p.price)}<span className="text-orange">+</span></p>
                 </div>
                 <Link href="/academy/enroll" className="inline-flex items-center gap-1.5 rounded-full bg-orange px-4 py-2.5 text-sm font-semibold text-navy">Enroll <ArrowRight className="h-4 w-4" /></Link>
               </div>
@@ -140,7 +140,7 @@ export default function AcademyHome() {
           <div className="lg:col-span-6">
             <div className="grid grid-cols-2 gap-4">
               {[
-                { k: String(modules.length), v: "practical modules" },
+                { k: String(moduleCount), v: "practical modules" },
                 { k: "3", v: "stages: Launch, Growth, Scale" },
                 { k: "24", v: "months of learning access" },
                 { k: "Weekly", v: "doubt-clearing sessions" },
@@ -162,23 +162,39 @@ export default function AcademyHome() {
           <SectionHeading align="center" eyebrow="Programme structure" title={<>Launch <span className="text-orange">→</span> Growth <span className="text-orange">→</span> Scale</>} intro="Three stages, each with a clear outcome. You finish every stage able to do something you couldn't do before." />
           <div className="mt-14"><StagePath /></div>
 
-          <div className="mt-16 rounded-[2rem] bg-white p-6 ring-1 ring-line sm:p-10">
-            <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
-              <div>
-                <Eyebrow>Curriculum preview</Eyebrow>
-                <h3 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">What you'll learn, module by module</h3>
+          <div className="mt-16 overflow-hidden rounded-[2rem] bg-white ring-1 ring-line">
+            <div className="grid lg:grid-cols-12">
+              <div className="p-6 sm:p-10 lg:col-span-7">
+                <Eyebrow>Inside the curriculum</Eyebrow>
+                <h3 className="mt-3 text-2xl font-semibold tracking-tight sm:text-3xl">Built for how marketing works in 2026</h3>
+                <ul className="mt-6 space-y-4">
+                  {curriculumHighlights.slice(0, 4).map((h) => (
+                    <li key={h.title} className="flex gap-3">
+                      <Check className="mt-1 h-5 w-5 shrink-0 text-blue" strokeWidth={2.5} />
+                      <span><span className="font-semibold">{h.title}.</span> <span className="text-muted">{h.body}</span></span>
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <Link href="/academy/digital-marketing/curriculum" className="inline-flex items-center gap-1.5 font-semibold text-blue">See the detailed curriculum <ArrowRight className="h-4 w-4" /></Link>
+              <div className="bg-navy p-6 text-white sm:p-10 lg:col-span-5">
+                <p className="text-xs font-semibold uppercase tracking-[0.18em] text-orange">Preview modules</p>
+                <ol className="mt-4 space-y-3">
+                  {curriculumTeaser.slice(0, 4).map((t) => (
+                    <li key={t.id} className="rounded-2xl bg-white/5 p-4 ring-1 ring-white/10">
+                      <p className="font-semibold">{t.title}</p>
+                      <p className="mt-0.5 text-sm text-mist">{t.promise}</p>
+                    </li>
+                  ))}
+                  <li className="flex items-center gap-2 rounded-2xl border border-dashed border-white/20 p-4 text-sm text-mist">
+                    <Lock className="h-4 w-4 text-orange" /> + {moduleCount - 4} more modules in the full curriculum
+                  </li>
+                </ol>
+                <Link href="/academy/digital-marketing/curriculum#unlock" className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-full bg-orange px-6 py-3.5 font-semibold text-navy">
+                  Unlock the full curriculum <ArrowRight className="h-4 w-4" />
+                </Link>
+              </div>
             </div>
-            <ol className="mt-8 grid gap-x-8 gap-y-1 sm:grid-cols-2 lg:grid-cols-3">
-              {modules.map((m, i) => (
-                <li key={m.id} className="flex items-center gap-4 border-b border-line py-3.5">
-                  <span className="w-7 text-sm font-semibold tabular-nums text-blue">{String(i + 1).padStart(2, "0")}</span>
-                  <span className="font-medium">{m.title}</span>
-                </li>
-              ))}
-            </ol>
-            <p className="mt-6 text-xs leading-relaxed text-muted">The syllabus is reviewed regularly and may be updated at any time to keep pace with platform and industry changes.</p>
+            <p className="border-t border-line px-6 py-4 text-xs leading-relaxed text-muted sm:px-10">The syllabus is reviewed regularly and may be updated at any time to keep pace with platform and industry changes.</p>
           </div>
         </Container>
       </section>

@@ -4,7 +4,7 @@ import { Button, Container, Eyebrow } from "./ui";
 import { WhatsAppLink } from "./WhatsAppLink";
 import { Symbol } from "./Logo";
 import { academyConfig, inr } from "@/config/site";
-import { modules, stages, type Stage } from "@/content/academy";
+import { moduleCount, stageModuleCounts, stages, type Stage } from "@/content/academy";
 
 export function AcademyPageHero({ eyebrow, title, intro, telugu, children, actions }: { eyebrow: string; title: React.ReactNode; intro?: React.ReactNode; telugu?: string; children?: React.ReactNode; actions?: React.ReactNode }) {
   return (
@@ -25,7 +25,7 @@ export function AcademyPageHero({ eyebrow, title, intro, telugu, children, actio
 
 const programmeFeatures = [
   "Live, instructor-led classes in Telugu",
-  `${modules.length} practical modules: Launch → Growth → Scale`,
+  `${moduleCount} practical modules: Launch → Growth → Scale`,
   "Compulsory assignments with deadlines",
   "Weekly doubt-clearing sessions",
   "Private Telegram learning community",
@@ -36,21 +36,21 @@ const programmeFeatures = [
 
 export function PriceCard({ compact = false, showCta = true }: { compact?: boolean; showCta?: boolean }) {
   const p = academyConfig.programme;
-  const saving = p.referencePrice > p.price ? Math.round((1 - p.price / p.referencePrice) * 100) : 0;
+  const ref = p.referencePrice;
   return (
     <div className="relative overflow-hidden rounded-[2rem] bg-navy p-7 text-white shadow-[0_30px_80px_-30px_rgb(15_27_61/0.6)] sm:p-9">
       <div aria-hidden="true" className="absolute -right-8 -top-8 h-40 w-24 rotate-45 bg-orange" />
       <p className="relative text-xs font-semibold uppercase tracking-[0.18em] text-orange">{p.priceLabel}</p>
       <p className="relative mt-2 pr-16 text-lg font-semibold">{p.name}</p>
       <div className="relative mt-6 flex flex-wrap items-end gap-x-4 gap-y-1">
-        <span className="text-5xl font-semibold tracking-tight sm:text-6xl">{inr(p.price)}</span>
-        {p.referencePrice > p.price && (
+        <span className="text-5xl font-semibold tracking-tight sm:text-6xl">{inr(p.price)}<span className="text-orange">+</span></span>
+        {ref && ref > p.price && (
           <span className="pb-2 text-mist">
-            {p.referencePriceLabel} <s className="decoration-orange decoration-2">{inr(p.referencePrice)}</s>
+            {p.referencePriceLabel} <s className="decoration-orange decoration-2">{inr(ref)}</s>
           </span>
         )}
       </div>
-      {saving > 0 && <p className="relative mt-2 text-sm text-mist">You save {inr(p.referencePrice - p.price)} ({saving}%) at the launch price.</p>}
+      <p className="relative mt-2 text-sm text-mist">Your plan and final fee are confirmed by an advisor based on your goals.</p>
       <dl className="relative mt-6 grid grid-cols-2 gap-3 text-sm">
         <div className="rounded-2xl bg-white/5 p-3 ring-1 ring-white/10">
           <dt className="text-mist">Duration</dt>
@@ -80,18 +80,17 @@ export function PriceCard({ compact = false, showCta = true }: { compact?: boole
         </div>
       )}
       <p className="relative mt-5 text-xs leading-relaxed text-white/50">
-        The launch fee applies to early batches only and may be revised for future batches. Prices in Indian rupees; the final fee and any applicable
-        taxes are confirmed before payment.
+        Fees for upcoming batches may be revised. Prices in Indian rupees; the final fee and any applicable taxes are confirmed before payment.
       </p>
     </div>
   );
 }
 
-export function StagePath({ active }: { active?: Stage }) {
+export function StagePath({ active, showTelugu = true }: { active?: Stage; showTelugu?: boolean }) {
   return (
     <ol className="grid gap-4 md:grid-cols-3">
       {stages.map((s, i) => {
-        const count = modules.filter((m) => m.stage === s.id).length;
+        const count = stageModuleCounts[s.id];
         return (
           <li key={s.id} data-reveal className={`relative rounded-3xl p-7 ring-1 transition ${active === s.id ? "bg-blue text-white ring-blue" : "bg-white ring-line"}`}>
             <div className="flex items-center justify-between">
@@ -100,7 +99,7 @@ export function StagePath({ active }: { active?: Stage }) {
             </div>
             <p className="mt-5 flex items-baseline gap-3">
               <span className="text-3xl font-semibold tracking-tight">{s.name}</span>
-              <span lang="te" className={`te text-base ${active === s.id ? "text-white/70" : "text-muted"}`}>{s.telugu}</span>
+              {showTelugu && <span lang="te" className={`te text-base ${active === s.id ? "text-white/70" : "text-muted"}`}>{s.telugu}</span>}
             </p>
             <p className={`mt-3 leading-relaxed ${active === s.id ? "text-white/85" : "text-muted"}`}>{s.line}</p>
             <p className={`mt-5 border-t pt-4 text-sm font-medium ${active === s.id ? "border-white/20" : "border-line"}`}>
@@ -117,7 +116,7 @@ export function StagePath({ active }: { active?: Stage }) {
   );
 }
 
-export function AcademyCta({ title = "Start learning digital marketing the practical way.", body = "Join the next batch of the Practical Digital Marketing Programme, or talk to an advisor first — no pressure, just honest answers." }: { title?: string; body?: string }) {
+export function AcademyCta({ title = "Start learning digital marketing the practical way.", body = "Join the next batch of the Practical Digital Marketing Programme, or talk to an advisor first — no pressure, just honest answers.", showTelugu = true }: { title?: string; body?: string; showTelugu?: boolean }) {
   return (
     <section className="relative overflow-hidden bg-blue text-white">
       <div aria-hidden="true" className="academy-dots absolute inset-0 opacity-30 invert" />
@@ -125,10 +124,10 @@ export function AcademyCta({ title = "Start learning digital marketing the pract
       <Container className="relative py-16 lg:py-24">
         <div className="max-w-2xl" data-reveal>
           <h2 className="text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl">{title}</h2>
-          <p lang="te" className="te mt-4 text-lg font-semibold text-white/85">మొదలుపెట్టడానికి ఇదే సరైన సమయం.</p>
+          {showTelugu && <p lang="te" className="te mt-4 text-lg font-semibold text-white/85">మొదలుపెట్టడానికి ఇదే సరైన సమయం.</p>}
           <p className="mt-4 text-lg leading-relaxed text-white/85">{body}</p>
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Button href="/academy/enroll">Enroll now — {inr(academyConfig.programme.price)}</Button>
+            <Button href="/academy/enroll">Enroll now — from {inr(academyConfig.programme.price)}</Button>
             <Button href="/academy/contact" variant="ghost-dark">Talk to an Advisor</Button>
           </div>
         </div>

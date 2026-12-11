@@ -25,7 +25,7 @@ export default function EnrollPage() {
   return (
     <>
       <JsonLd data={breadcrumbLd([{ name: "Academy", path: "/academy" }, { name: "Enroll", path: "/academy/enroll" }])} />
-      <AcademyPageHero eyebrow="Enrollment" title={<>Reserve your seat for <span className="text-blue">{inr(p.price)}</span>.</>} telugu="మీ సీటు ఇప్పుడే రిజర్వ్ చేసుకోండి." intro={`${p.name} — live, Telugu-led, practical. Fill the form and our team will confirm your batch and share the secure payment link.`}>
+      <AcademyPageHero eyebrow="Enrollment" title={<>Reserve your seat — <span className="text-blue">from {inr(p.price)}</span>.</>} telugu="మీ సీటు ఇప్పుడే రిజర్వ్ చేసుకోండి." intro={`${p.name} — live, Telugu-led, practical. Fill the form and an advisor will confirm your plan, batch and fee, and share the secure payment link.`}>
         <Breadcrumbs items={[{ label: "Academy", href: "/academy" }, { label: "Enroll" }]} />
       </AcademyPageHero>
 
@@ -66,7 +66,7 @@ export default function EnrollPage() {
                 <>
                   <p className="flex items-center gap-2 font-semibold"><CreditCard className="h-5 w-5 text-blue" /> Already spoken to our team?</p>
                   <p className="mt-2 text-sm text-muted">Pay the programme fee securely online.</p>
-                  <a href={pay} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 rounded-full bg-orange px-5 py-3 text-sm font-semibold text-navy">Pay {inr(p.price)} securely</a>
+                  <a href={pay} target="_blank" rel="noopener noreferrer" className="mt-4 inline-flex items-center gap-2 rounded-full bg-orange px-5 py-3 text-sm font-semibold text-navy">Pay securely</a>
                 </>
               ) : (
                 <p className="flex items-start gap-3 text-sm text-muted"><ShieldCheck className="h-5 w-5 shrink-0 text-blue" />Payment is made through a secure payment link shared by our team after your seat is confirmed.</p>

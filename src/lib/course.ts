@@ -1,5 +1,5 @@
 import { academyConfig, site } from "@/config/site";
-import { modules } from "@/content/academy";
+import { curriculumTeaser, moduleCount, stages } from "@/content/academy";
 import { orgId } from "./seo";
 
 export function courseLd() {
@@ -13,13 +13,16 @@ export function courseLd() {
     url: `${site.url}/academy/${p.slug}`,
     inLanguage: ["te", "en"],
     provider: { "@type": "Organization", "@id": orgId, name: site.name, url: site.url },
-    syllabusSections: modules.map((m) => ({ "@type": "Syllabus", name: m.title, description: m.learn.join("; ") })),
-    teaches: modules.map((m) => m.title),
+    syllabusSections: stages.map((s) => ({ "@type": "Syllabus", name: s.name, description: s.line })),
+    teaches: [...curriculumTeaser.map((m) => m.title), "Google Ads & AI Max", "Analytics & client reporting", "Sales funnels", "Email marketing & CRM"],
+    coursePrerequisites: "No prior experience required",
+    about: `${moduleCount}-module practical digital marketing programme`,
     educationalCredentialAwarded: "Project-based completion certificate",
     offers: {
       "@type": "Offer",
       category: "Paid",
       price: p.price,
+      priceSpecification: { "@type": "PriceSpecification", minPrice: p.price, priceCurrency: p.currency },
       priceCurrency: p.currency,
       url: `${site.url}/academy/enroll`,
       availability: "https://schema.org/InStock",

@@ -49,7 +49,7 @@ export default function Gateway() {
             <h2 id="g-academy" className="mt-3 text-6xl font-semibold tracking-tight sm:text-7xl lg:text-8xl">Academy</h2>
             <p className="mt-5 max-w-md text-2xl font-medium leading-snug">We help people develop the skills to grow.</p>
             <p lang="te" className="te mt-2 font-semibold text-blue">తెలుగులో ప్రాక్టికల్ డిజిటల్ మార్కెటింగ్.</p>
-            <p className="mt-3 max-w-md text-muted">A live, Telugu-led digital marketing programme with real projects — launch price {inr(academyConfig.programme.price)}.</p>
+            <p className="mt-3 max-w-md text-muted">A live, Telugu-led digital marketing programme with real projects — starting from {inr(academyConfig.programme.price)}.</p>
             <div className="mt-8 flex flex-wrap gap-3">
               <Link href="/academy" className="inline-flex items-center gap-2 rounded-full bg-blue px-6 py-3.5 font-semibold text-white transition hover:bg-blue-700">
                 Enter Academy <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />

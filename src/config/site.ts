@@ -74,11 +74,11 @@ export const academyConfig = {
     slug: "digital-marketing",
     name: "Practical Digital Marketing Programme",
     currency: "INR",
-    /** Launch (current) price in rupees. */
-    price: 4999,
-    /** Regular price in rupees. Only show this if it is a real price you charge or will charge. */
-    referencePrice: 14999,
-    priceLabel: "Launch batch fee",
+    /** "Starting from" fee in rupees — the lowest plan. Advisors confirm the final plan and fee. */
+    price: 9999,
+    /** Optional crossed-out regular fee. Leave null unless it is a real price you charge. */
+    referencePrice: null as number | null,
+    priceLabel: "Starting from",
     referencePriceLabel: "Regular fee",
     /** Shown on the site; leave null to show "Announced soon". */
     duration: null as string | null, // TODO(owner): e.g. "10 weeks"
