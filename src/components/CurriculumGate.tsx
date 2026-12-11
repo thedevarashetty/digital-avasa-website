@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useRef, useState } from "react";
-import { ArrowRight, CheckCircle2, CircleAlert, ClipboardList, Loader2, Lock, PackageCheck, Sparkles, Unlock, Wrench } from "lucide-react";
+import { ArrowRight, CheckCircle2, CircleAlert, ClipboardList, Download, FileDown, Loader2, Lock, PackageCheck, Sparkles, Unlock, Wrench } from "lucide-react";
 import { profiles, schemas } from "@/lib/enquiry";
 import { trackLead } from "@/lib/track";
 
@@ -10,7 +10,7 @@ type StageInfo = { id: Stage; name: string; line: string; outcome: string };
 type Teaser = { id: string; stage: Stage; title: string; promise: string };
 type FullModule = { id: string; stage: Stage; title: string; promise: string; lessons: string[]; tools: string[]; assignment: string; deliverable: string };
 
-const STORE = "da-curriculum-v1";
+const STORE = "da-curriculum-v2";
 
 export function CurriculumGate({
   stages,
@@ -24,33 +24,39 @@ export function CurriculumGate({
   total: number;
 }) {
   const [full, setFull] = useState<FullModule[] | null>(null);
+  const [guide, setGuide] = useState<string | null>(null);
   const topRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     try {
       const saved = JSON.parse(localStorage.getItem(STORE) || "null");
-      if (saved && Array.isArray(saved.curriculum)) setFull(saved.curriculum);
+      if (saved && Array.isArray(saved.curriculum)) {
+        setFull(saved.curriculum);
+        const exp = Number(String(saved.guideToken || "").split(".")[0]);
+        if (saved.guideToken && exp > Date.now()) setGuide(saved.guideToken);
+      }
     } catch {}
   }, []);
 
-  function onUnlocked(c: FullModule[]) {
+  function onUnlocked(c: FullModule[], token: string | null) {
     setFull(c);
+    setGuide(token);
     try {
-      localStorage.setItem(STORE, JSON.stringify({ curriculum: c, at: Date.now() }));
+      localStorage.setItem(STORE, JSON.stringify({ curriculum: c, guideToken: token, at: Date.now() }));
     } catch {}
     requestAnimationFrame(() => topRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }));
   }
 
   return (
     <div ref={topRef} className="scroll-mt-28">
-      {full ? <Unlocked stages={stages} modules={full} /> : <Locked stages={stages} teaser={teaser} counts={counts} total={total} onUnlocked={onUnlocked} />}
+      {full ? <Unlocked stages={stages} modules={full} guide={guide} /> : <Locked stages={stages} teaser={teaser} counts={counts} total={total} onUnlocked={onUnlocked} />}
     </div>
   );
 }
 
 /* ───────────── LOCKED ───────────── */
 
-function Locked({ stages, teaser, counts, total, onUnlocked }: { stages: StageInfo[]; teaser: Teaser[]; counts: Record<Stage, number>; total: number; onUnlocked: (c: FullModule[]) => void }) {
+function Locked({ stages, teaser, counts, total, onUnlocked }: { stages: StageInfo[]; teaser: Teaser[]; counts: Record<Stage, number>; total: number; onUnlocked: (c: FullModule[], token: string | null) => void }) {
   let start = 0;
   return (
     <div className="grid gap-10 lg:grid-cols-12">
@@ -118,7 +124,7 @@ function Locked({ stages, teaser, counts, total, onUnlocked }: { stages: StageIn
   );
 }
 
-function UnlockCard({ total, onUnlocked }: { total: number; onUnlocked: (c: FullModule[]) => void }) {
+function UnlockCard({ total, onUnlocked }: { total: number; onUnlocked: (c: FullModule[], token: string | null) => void }) {
   const uid = useId();
   const formRef = useRef<HTMLFormElement>(null);
   const [errors, setErrors] = useState<Record<string, string>>({});
@@ -150,7 +156,7 @@ function UnlockCard({ total, onUnlocked }: { total: number; onUnlocked: (c: Full
       const json = await res.json().catch(() => ({}));
       if (res.ok && json.ok && Array.isArray(json.curriculum)) {
         trackLead("academy-curriculum");
-        onUnlocked(json.curriculum);
+        onUnlocked(json.curriculum, typeof json.guideToken === "string" ? json.guideToken : null);
         return;
       }
       if (res.status === 422 && json.errors) {
@@ -174,6 +180,9 @@ function UnlockCard({ total, onUnlocked }: { total: number; onUnlocked: (c: Full
       <span className="relative grid h-12 w-12 place-items-center rounded-2xl bg-white/10 text-orange"><Unlock className="h-6 w-6" /></span>
       <h2 className="relative mt-5 pr-10 text-2xl font-semibold leading-tight">Unlock the full {total}-module curriculum</h2>
       <p className="relative mt-2 text-mist">Every lesson, tool, assignment and deliverable — instantly, free. Takes 20 seconds.</p>
+      <p className="relative mt-4 flex items-center gap-2 rounded-xl bg-white/5 px-3 py-2.5 text-sm ring-1 ring-white/10">
+        <FileDown className="h-4 w-4 shrink-0 text-orange" /> Plus the downloadable programme guide (PDF) with course plans &amp; fees
+      </p>
 
       <form ref={formRef} onSubmit={submit} noValidate className="relative mt-6 space-y-4">
         {[
@@ -212,12 +221,27 @@ function UnlockCard({ total, onUnlocked }: { total: number; onUnlocked: (c: Full
 
 /* ───────────── UNLOCKED ───────────── */
 
-function Unlocked({ stages, modules }: { stages: StageInfo[]; modules: FullModule[] }) {
+function Unlocked({ stages, modules, guide }: { stages: StageInfo[]; modules: FullModule[]; guide: string | null }) {
   return (
     <div>
-      <div role="status" className="mb-10 flex items-center gap-3 rounded-2xl bg-blue-50 p-4 text-[15px] font-medium text-navy">
+      <div role="status" className="mb-6 flex items-center gap-3 rounded-2xl bg-blue-50 p-4 text-[15px] font-medium text-navy">
         <Sparkles className="h-5 w-5 shrink-0 text-blue" /> Full curriculum unlocked. Our team will share upcoming batch details with you shortly.
       </div>
+      {guide && (
+        <div className="mb-10 flex flex-col gap-4 overflow-hidden rounded-3xl bg-navy p-6 text-white sm:flex-row sm:items-center sm:justify-between sm:p-8">
+          <div className="flex items-start gap-4">
+            <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-orange text-navy"><FileDown className="h-6 w-6" /></span>
+            <div>
+              <p className="text-xl font-semibold">Your programme guide is ready</p>
+              <p className="mt-1 text-mist">Course plans &amp; fees, the full 20-module curriculum and how to enroll — 12-page PDF.</p>
+            </div>
+          </div>
+          <a href={`/api/brochure?t=${encodeURIComponent(guide)}`} target="_blank" rel="noopener"
+            className="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-orange px-6 py-3.5 font-semibold text-navy transition hover:bg-orange-600">
+            <Download className="h-4 w-4" /> Download PDF
+          </a>
+        </div>
+      )}
       <nav aria-label="Stages" className="mb-8 flex flex-wrap gap-2">
         {stages.map((s, i) => (
           <a key={s.id} href={`#full-${s.id}`} className="inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-semibold text-navy/75 ring-1 ring-line hover:text-blue hover:ring-blue/40">

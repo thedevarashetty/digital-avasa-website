@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { schemas } from "@/lib/enquiry";
 import { deliverLead, rateLimited } from "@/lib/deliver";
 import { fullCurriculum } from "@/content/curriculum";
+import { issueToken } from "@/lib/token";
 
 /**
  * POST /api/curriculum — the curriculum unlock.
@@ -34,7 +35,7 @@ export async function POST(req: Request) {
   const delivered = await deliverLead("academy-curriculum", parsed.data as Record<string, unknown>, req.headers.get("referer") ?? "");
 
   return NextResponse.json(
-    { ok: true, delivered, curriculum: fullCurriculum },
+    { ok: true, delivered, curriculum: fullCurriculum, guideToken: issueToken() },
     { headers: { "Cache-Control": "no-store" } },
   );
 }
